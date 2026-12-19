@@ -37,7 +37,7 @@
   <meta name="twitter:image" content="https://lcdsm88-hash.github.io/images/og-image.jpg">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1728'/%3E%3Cpath d='M32 10l16 9v18L32 54 16 37V19z' fill='%23ff7a1a'/%3E%3Cpath d='M32 17l10 6v12l-10 10-10-10V23z' fill='%23fff'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261220">
+  <link rel="stylesheet" href="style.css?v=20261220-2">
 
   <!-- 구조화 데이터: LocalBusiness (지역 업체 정보) -->
   <script type="application/ld+json">
@@ -181,7 +181,7 @@
         <ul>
           <li><a href="#process">하는 일</a></li>
           <li><a href="#gallery">작업 사진</a></li>
-          <li><a href="#equipment">설비</a></li>
+          <li><a href="#equipment">보유장비</a></li>
           <li><a href="#location">오시는 길</a></li>
           <li><a href="#faq">자주 묻는 질문</a></li>
         </ul>
@@ -671,50 +671,84 @@
       </div>
     </section>
 
-    <!-- 설비 -->
+    <!-- 보유장비 -->
     <section class="section equipment" id="equipment" aria-labelledby="equipTitle">
       <div class="container">
         <header class="sec-head">
-          <h2 id="equipTitle">장비 · 설비</h2>
-          <p class="sec-desc">행거쇼트, 컨베이어 쇼트, 에이프론 쇼트(노즐 6개), 소프트 블라스트까지 부품에 맞는 설비를 갖추고 있습니다.</p>
+          <h2 id="equipTitle">보유장비</h2>
+          <p class="sec-desc">대형 행거쇼트기부터 에이프론 쇼트기(노즐 6개)까지, 부품 크기와 모양에 맞춰 작업할 수 있는 설비를 갖추고 있습니다. 사진을 누르면 크게 보실 수 있습니다.</p>
         </header>
+
+        <ul class="equip-tags" aria-label="주요 보유 장비">
+          <li>대형 행거쇼트기</li>
+          <li>중형 행거쇼트기</li>
+          <li>컨베이어 쇼트기</li>
+          <li>에이프론 쇼트기 · 노즐 6개</li>
+        </ul>
 
         <div class="equip-grid">
           <figure class="equip-card">
-            <img src="images/equipment/hanger-blast-large.jpg" width="800" height="600" loading="lazy" decoding="async" alt="원광쇼트산업 대형 행거쇼트기 – 시흥 공장 대형 쇼트 설비">
-            <figcaption><strong>대형 행거쇼트기</strong><span>대형 부품·구조물을 매달아 작업</span></figcaption>
+            <button class="equip-photo" type="button" aria-label="대형 행거쇼트기 사진 크게 보기">
+              <img src="images/equipment/equip-hanger-large-front.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 대형 행거쇼트기 – 시흥 공장 대형 쇼트 설비 정면">
+              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+            </button>
+            <figcaption><strong>대형 행거쇼트기</strong><span class="equip-desc">철골·H빔·중장비부품처럼 크고 무거운 것을 매달아 쏘는 대형 챔버입니다.</span></figcaption>
           </figure>
           <figure class="equip-card">
-            <img src="images/equipment/conveyor-blast.jpg" width="800" height="600" loading="lazy" decoding="async" alt="원광쇼트산업 컨베이어 쇼트기 – 컨베이어벨트 쇼트 설비">
-            <figcaption><strong>컨베이어 쇼트기</strong><span>컨베이어벨트로 대량 부품 처리</span></figcaption>
+            <button class="equip-photo" type="button" aria-label="대형 행거쇼트기 호이스트·집진 설비 사진 크게 보기">
+              <img src="images/equipment/equip-hanger-large-side.jpg" width="960" height="539" loading="lazy" decoding="async" alt="원광쇼트산업 대형 행거쇼트기 호이스트·집진 설비 – 시화공단 쇼트">
+              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+            </button>
+            <figcaption><strong>대형 행거쇼트기 · 호이스트·집진 쪽</strong><span class="equip-desc">호이스트로 무거운 부품을 올리고, 사이클론 집진기로 분진을 빼냅니다.</span></figcaption>
           </figure>
           <figure class="equip-card">
-            <img src="images/equipment/hanger-blast-medium.jpg" width="800" height="600" loading="lazy" decoding="async" alt="원광쇼트산업 중형 행거쇼트기 – 시화공단 쇼트 설비">
-            <figcaption><strong>중형 행거쇼트기</strong><span>중소형 부품을 행거에 걸어 작업</span></figcaption>
+            <button class="equip-photo" type="button" aria-label="컨베이어 쇼트기 사진 크게 보기">
+              <img src="images/equipment/equip-conveyor.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 컨베이어 쇼트기 – 링 행거에 부품을 걸어 대량 작업">
+              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+            </button>
+            <figcaption><strong>컨베이어 쇼트기</strong><span class="equip-desc">작은 부품을 링 행거에 여러 개 걸어 한 번에 쏩니다. 대량 작업에 좋습니다.</span></figcaption>
           </figure>
           <figure class="equip-card">
-            <img src="images/equipment/apron-blast.jpg" width="800" height="600" loading="lazy" decoding="async" alt="원광쇼트산업 에이프론 쇼트기·에이프론 샌딩기(노즐 6개)">
-            <figcaption><strong>에이프론 쇼트기</strong><span>에이프론 샌딩기(노즐 6개) 보유</span></figcaption>
+            <button class="equip-photo" type="button" aria-label="중형 행거쇼트기 사진 크게 보기">
+              <img src="images/equipment/equip-hanger-medium.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 중형 행거쇼트기 – 시흥·안산 중소형 부품 쇼트">
+              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+            </button>
+            <figcaption><strong>중형 행거쇼트기</strong><span class="equip-desc">중간 크기 부품용 챔버입니다. 걸이대에 걸어 넣고 안에서 고르게 쏩니다.</span></figcaption>
           </figure>
           <figure class="equip-card">
-            <img src="images/equipment/auto-blast-machine.jpg" width="800" height="600" loading="lazy" decoding="async" alt="원광쇼트산업 자동 쇼트 블라스트기 – 시흥·안산 금속 표면처리 설비">
-            <figcaption><strong>자동 쇼트 블라스트</strong><span>대형 자동 쇼트기</span></figcaption>
+            <button class="equip-photo" type="button" aria-label="에이프론 쇼트기 사진 크게 보기">
+              <img src="images/equipment/equip-apron.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 에이프론 쇼트기·에이프론 샌딩기(노즐 6개)">
+              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+            </button>
+            <figcaption><strong>에이프론 쇼트기</strong><span class="equip-desc">노즐 6개가 달린 에이프론 샌딩기입니다. 문을 열고 넣어 고르게 쏩니다.</span></figcaption>
           </figure>
           <figure class="equip-card">
-            <img src="images/equipment/factory-view.jpg" width="800" height="600" loading="lazy" decoding="async" alt="원광쇼트산업 전경 – 시흥 공장 쇼트·샌딩 설비 라인 (시화공단·반월공단 쇼트)">
-            <figcaption><strong>공장 전경</strong><span>시흥 공장 설비 라인</span></figcaption>
+            <button class="equip-photo" type="button" aria-label="공장 전경 사진 크게 보기">
+              <img src="images/equipment/equip-factory-wide.jpg" width="960" height="432" loading="lazy" decoding="async" alt="원광쇼트산업 시흥 공장 전경 – 쇼트·샌딩 설비 라인 (시화공단·반월공단 쇼트)">
+              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+            </button>
+            <figcaption><strong>공장 전경</strong><span class="equip-desc">시흥 공장 전경입니다. 쇼트·샌딩 설비가 한 라인에 들어서 있습니다.</span></figcaption>
           </figure>
           <figure class="equip-card">
-            <img src="images/equipment/soft-blast-machine.jpg" width="800" height="600" loading="lazy" decoding="async" alt="원광쇼트산업 강력 소프트 블라스트 설비 – 정밀 표면처리">
-            <figcaption><strong>강력 소프트 블라스트</strong><span>모재 손상을 줄인 정밀 블라스트</span></figcaption>
+            <button class="equip-photo" type="button" aria-label="대형 행거쇼트기 도어 쪽 사진 크게 보기">
+              <img src="images/equipment/equip-hanger-large-door.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 대형 행거쇼트기 도어 쪽 – 큰 부품용 쇼트 챔버">
+              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+            </button>
+            <figcaption><strong>대형 행거쇼트기 · 도어 쪽</strong><span class="equip-desc">큰 도어를 열면 챔버가 넓게 열립니다. 부피가 큰 부품도 통째로 들어갑니다.</span></figcaption>
           </figure>
           <figure class="equip-card">
-            <img src="images/equipment/hanger-blast.jpg" width="800" height="600" loading="lazy" decoding="async" alt="원광쇼트산업 행거 타입 쇼트 설비 – 회전 행거 쇼트기">
-            <figcaption><strong>행거 타입 쇼트 설비</strong><span>회전 행거로 사방을 고르게</span></figcaption>
+            <button class="equip-photo" type="button" aria-label="중형 행거쇼트기 작업구 사진 크게 보기">
+              <img src="images/equipment/equip-hanger-medium-front.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 중형 행거쇼트기 작업구 – 메쉬 벨트 투입구">
+              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+            </button>
+            <figcaption><strong>중형 행거쇼트기 · 작업구</strong><span class="equip-desc">작업구 안쪽입니다. 메쉬 벨트 위로 부품이 들어갔다 나옵니다.</span></figcaption>
           </figure>
           <figure class="equip-card">
-            <img src="images/equipment/factory-wide.jpg" width="800" height="600" loading="lazy" decoding="async" alt="원광쇼트산업 시흥 공장 내부 전경 – 군자천로 219">
-            <figcaption><strong>공장 내부</strong><span>경기 시흥시 군자천로 219</span></figcaption>
+            <button class="equip-photo" type="button" aria-label="공장 내부 사진 크게 보기">
+              <img src="images/equipment/equip-factory-inside.jpg" width="898" height="505" loading="lazy" decoding="async" alt="원광쇼트산업 시흥 공장 내부 – 천장 크레인과 설비 라인 (군자천로 219)">
+              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+            </button>
+            <figcaption><strong>공장 내부</strong><span class="equip-desc">천장 크레인으로 자재를 옮기고, 설비별로 나눠 작업합니다. 경기 시흥시 군자천로 219.</span></figcaption>
           </figure>
         </div>
       </div>
@@ -742,7 +776,7 @@
           </article>
           <article class="str-card">
             <h3>부품에 맞는 설비</h3>
-            <p>행거, 컨베이어, 에이프론, 소프트 블라스트를 부품 크기와 모양에 맞게 씁니다.</p>
+            <p>행거, 컨베이어, 에이프론 쇼트를 부품 크기와 모양에 맞게 씁니다.</p>
           </article>
           <article class="str-card">
             <h3>빠른 납기</h3>
@@ -904,7 +938,7 @@
   </footer>
 
   <!-- 사진 확대(라이트박스) 모달 -->
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="작업 사진 크게 보기">
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
     <button class="lb-close" id="lbClose" aria-label="닫기">×</button>
     <button class="lb-nav lb-prev" id="lbPrev" aria-label="이전 사진">‹</button>
     <figure class="lb-figure">
@@ -914,6 +948,6 @@
     <button class="lb-nav lb-next" id="lbNext" aria-label="다음 사진">›</button>
   </div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=20261220-2"></script>
 </body>
 </html>

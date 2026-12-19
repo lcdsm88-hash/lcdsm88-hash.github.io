@@ -6,7 +6,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://lcdsm88-hash.github.io/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -33,6 +33,51 @@
     <image:image>
       <image:loc>https://lcdsm88-hash.github.io/images/gallery/02_rust-removal-gear-parts_after.jpg</image:loc>
       <image:title>시흥 쇼트 녹제거 작업 후 – 깨끗해진 원통형 기어 부품</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/images/equipment/equip-hanger-large-front.jpg</image:loc>
+      <image:title>원광쇼트산업 대형 행거쇼트기</image:title>
+      <image:caption>시흥 공장 대형 행거쇼트기 – 큰 철골·중장비부품 쇼트</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/images/equipment/equip-hanger-large-side.jpg</image:loc>
+      <image:title>원광쇼트산업 대형 행거쇼트기 호이스트·집진 설비</image:title>
+      <image:caption>대형 행거쇼트기 호이스트와 사이클론 집진기</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/images/equipment/equip-conveyor.jpg</image:loc>
+      <image:title>원광쇼트산업 컨베이어 쇼트기</image:title>
+      <image:caption>링 행거에 부품을 걸어 대량 작업하는 컨베이어 쇼트기</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/images/equipment/equip-hanger-medium.jpg</image:loc>
+      <image:title>원광쇼트산업 중형 행거쇼트기</image:title>
+      <image:caption>중소형 부품을 거는 중형 행거쇼트기</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/images/equipment/equip-apron.jpg</image:loc>
+      <image:title>원광쇼트산업 에이프론 쇼트기·에이프론 샌딩기</image:title>
+      <image:caption>노즐 6개 에이프론 샌딩기 보유</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/images/equipment/equip-hanger-large-door.jpg</image:loc>
+      <image:title>원광쇼트산업 대형 행거쇼트기 도어 쪽</image:title>
+      <image:caption>큰 부품이 들어가는 대형 행거쇼트기 도어</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/images/equipment/equip-hanger-medium-front.jpg</image:loc>
+      <image:title>원광쇼트산업 중형 행거쇼트기 작업구</image:title>
+      <image:caption>메쉬 벨트로 부품이 드나드는 중형 행거쇼트기 작업구</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/images/equipment/equip-factory-wide.jpg</image:loc>
+      <image:title>원광쇼트산업 시흥 공장 전경</image:title>
+      <image:caption>시화공단 원광쇼트산업 쇼트·샌딩 설비 라인</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/images/equipment/equip-factory-inside.jpg</image:loc>
+      <image:title>원광쇼트산업 시흥 공장 내부</image:title>
+      <image:caption>천장 크레인과 설비가 있는 공장 내부 (군자천로 219)</image:caption>
     </image:image>
   </url>
 </urlset>

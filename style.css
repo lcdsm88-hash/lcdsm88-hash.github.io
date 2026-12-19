@@ -217,18 +217,32 @@ button { font: inherit; cursor: pointer; }
 .g-body p { font-size: .9rem; color: var(--muted); line-height: 1.65; }
 .g-empty { text-align: center; color: var(--muted); padding: 30px 0 0; }
 
-/* ---------- 장비·설비 ---------- */
+/* ---------- 보유장비 ---------- */
 .equipment { background: var(--bg); }
-.equip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.equip-card { position: relative; border-radius: var(--radius); overflow: hidden; background: var(--navy); }
-.equip-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.equip-card figcaption {
-  position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 13px;
-  background: linear-gradient(0deg, rgba(6, 13, 24, .92) 15%, rgba(6, 13, 24, 0));
-  color: #fff; display: flex; flex-direction: column; gap: 2px;
+.equip-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: -10px 0 28px; }
+.equip-tags li {
+  padding: 7px 14px; border-radius: 999px;
+  background: var(--bg-2); border: 1px solid var(--line);
+  color: var(--ink); font-size: .88rem; font-weight: 700;
 }
-.equip-card figcaption strong { font-size: 1rem; font-weight: 700; letter-spacing: -.01em; }
-.equip-card figcaption span { font-size: .82rem; color: #cbd7e6; }
+.equip-grid { column-count: 3; column-gap: 20px; }
+.equip-card {
+  break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid;
+  display: inline-block; width: 100%; margin: 0 0 20px;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+}
+.equip-photo { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #0b1728; cursor: zoom-in; }
+.equip-photo img { width: 100%; height: auto; display: block; }
+.equip-card figcaption { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 3px; }
+.equip-card figcaption strong { color: var(--navy); font-size: 1.04rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.4; }
+.equip-card .equip-desc { color: var(--body); font-size: .9rem; line-height: 1.6; }
+.equip-zoom {
+  position: absolute; right: 10px; bottom: 10px;
+  padding: 5px 10px; border-radius: 999px;
+  background: rgba(11, 23, 40, .72); color: #fff; font-size: .76rem; font-weight: 700;
+  opacity: .85; transition: opacity .15s, background .15s;
+}
+.equip-photo:hover .equip-zoom, .equip-photo:focus-visible .equip-zoom { opacity: 1; background: var(--orange); }
 
 /* ---------- 작업 안내 ---------- */
 .strengths { background: var(--navy); }
@@ -359,7 +373,7 @@ button { font: inherit; cursor: pointer; }
 @media (max-width: 1024px) {
   .process-list { column-gap: 40px; }
   .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .equip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .equip-grid { column-count: 2; }
   .str-grid { column-gap: 40px; }
   .loc-grid { grid-template-columns: 1fr; }
 }
@@ -389,7 +403,9 @@ button { font: inherit; cursor: pointer; }
 
 @media (max-width: 600px) {
   .container { width: min(var(--container), 100% - 32px); }
-  .process-list, .g-grid, .equip-grid, .str-grid { grid-template-columns: 1fr; }
+  .process-list, .g-grid, .str-grid { grid-template-columns: 1fr; }
+  .equip-grid { column-count: 1; }
+  .equip-tags { margin: -6px 0 22px; }
   .hero-cta .btn { flex: 1 1 auto; }
   .btn-call { font-size: 1rem; }
   .filter-bar { gap: 6px; margin: -8px 0 22px; }
