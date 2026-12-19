@@ -1,0 +1,23 @@
+# 원광쇼트산업 (시흥·안산·시화공단 금속 쇼트·샌딩 전문) robots.txt
+# 배포 주소: https://lcdsm88-hash.github.io/shotsanding/
+
+User-agent: *
+Allow: /
+
+# 네이버 검색 로봇 (Yeti)
+User-agent: Yeti
+Allow: /
+
+# 네이버 이미지 수집 로봇
+User-agent: NaverBot-Image
+Allow: /
+
+# 다음/카카오 검색 로봇
+User-agent: Daum
+Allow: /
+
+# 구글 검색 로봇 (Googlebot, Googlebot-Image 포함)
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://lcdsm88-hash.github.io/shotsanding/sitemap.xml

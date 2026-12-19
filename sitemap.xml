@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 원광쇼트산업 sitemap.xml
+     배포 주소: https://lcdsm88-hash.github.io/shotsanding/
+     (단일 페이지 홈페이지이므로 URL 1개. 내용 갱신 시 lastmod 날짜를 업데이트하세요.) -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://lcdsm88-hash.github.io/shotsanding/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/shotsanding/images/og-image.jpg</image:loc>
+      <image:title>원광쇼트산업 – 시흥·안산·시화공단 24시간 금속 쇼트·샌딩 전문</image:title>
+      <image:caption>시흥·안산·시화공단 금속 쇼트·샌딩·표면처리 전문 원광쇼트산업</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/shotsanding/images/hero-factory.jpg</image:loc>
+      <image:title>원광쇼트산업 시흥 공장 자동 쇼트 블라스트 설비</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/shotsanding/images/gallery/01_rust-removal-heavy-ring_before.jpg</image:loc>
+      <image:title>시흥 쇼트 녹제거 작업 전 – 녹슨 대형 철강 링·플랜지</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/shotsanding/images/gallery/01_rust-removal-heavy-ring_after.jpg</image:loc>
+      <image:title>시흥 쇼트 녹제거 작업 후 – 깨끗해진 대형 철강 링·플랜지</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/shotsanding/images/gallery/02_rust-removal-gear-parts_before.jpg</image:loc>
+      <image:title>시흥 쇼트 녹제거 작업 전 – 녹슨 원통형 기어 부품</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/shotsanding/images/gallery/02_rust-removal-gear-parts_after.jpg</image:loc>
+      <image:title>시흥 쇼트 녹제거 작업 후 – 깨끗해진 원통형 기어 부품</image:title>
+    </image:image>
+  </url>
+</urlset>
