@@ -19,19 +19,35 @@
       <image:title>원광쇼트산업 시흥 공장 자동 쇼트 블라스트 설비</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://lcdsm88-hash.github.io/images/gallery/01_rust-removal-heavy-ring_before.jpg</image:loc>
+      <image:loc>https://lcdsm88-hash.github.io/images/gallery/01_rust-removal-machined-block_before.jpg</image:loc>
+      <image:title>시흥 쇼트 녹제거 작업 전 – 붉은 녹과 표면 오염이 앉은 기계부품 블록</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/images/gallery/01_rust-removal-machined-block_after.jpg</image:loc>
+      <image:title>시흥 쇼트 녹제거 작업 후 – 균일한 무광 표면으로 마무리된 기계부품 블록</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/images/gallery/02_rust-removal-machined-blocks_before.jpg</image:loc>
+      <image:title>시화공단 쇼트 작업 전 – 팔레트에 쌓인 녹슨 기계부품 블록 여러 개</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/images/gallery/02_rust-removal-machined-blocks_after.jpg</image:loc>
+      <image:title>시흥 쇼트 녹제거 작업 후 – 표면이 균일하게 처리된 기계부품 블록</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/images/gallery/03_rust-removal-heavy-ring_before.jpg</image:loc>
       <image:title>시흥 쇼트 녹제거 작업 전 – 녹슨 대형 철강 링·플랜지</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://lcdsm88-hash.github.io/images/gallery/01_rust-removal-heavy-ring_after.jpg</image:loc>
+      <image:loc>https://lcdsm88-hash.github.io/images/gallery/03_rust-removal-heavy-ring_after.jpg</image:loc>
       <image:title>시흥 쇼트 녹제거 작업 후 – 깨끗해진 대형 철강 링·플랜지</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://lcdsm88-hash.github.io/images/gallery/02_rust-removal-gear-parts_before.jpg</image:loc>
+      <image:loc>https://lcdsm88-hash.github.io/images/gallery/04_rust-removal-gear-parts_before.jpg</image:loc>
       <image:title>시흥 쇼트 녹제거 작업 전 – 녹슨 원통형 기어 부품</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://lcdsm88-hash.github.io/images/gallery/02_rust-removal-gear-parts_after.jpg</image:loc>
+      <image:loc>https://lcdsm88-hash.github.io/images/gallery/04_rust-removal-gear-parts_after.jpg</image:loc>
       <image:title>시흥 쇼트 녹제거 작업 후 – 깨끗해진 원통형 기어 부품</image:title>
     </image:image>
     <image:image>
@@ -78,6 +94,11 @@
       <image:loc>https://lcdsm88-hash.github.io/images/equipment/equip-factory-inside.jpg</image:loc>
       <image:title>원광쇼트산업 시흥 공장 내부</image:title>
       <image:caption>천장 크레인과 설비가 있는 공장 내부 (군자천로 219)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://lcdsm88-hash.github.io/images/equipment/equip-hanger-parts.jpg</image:loc>
+      <image:title>원광쇼트산업 행거쇼트기 부품 걸이 모습</image:title>
+      <image:caption>행거쇼트기 안에 기계부품 블록을 걸어 둔 모습</image:caption>
     </image:image>
   </url>
 </urlset>
