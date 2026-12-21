@@ -164,8 +164,9 @@
       await sleep(800);
       if (mode === 'idle') {
         var off = parseInt(q.get('off') || '80', 10);
-        w.scrollTo(0, d.getElementById('game').getBoundingClientRect().top + w.scrollY - off);
-        await sleep(400);
+        var jump = function () { w.scrollTo(0, d.getElementById('game').getBoundingClientRect().top + w.scrollY - off); };
+        await sleep(1400);
+        jump(); await sleep(500); jump(); await sleep(500);
         window.__test.state = state();
         return;
       }
