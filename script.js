@@ -1552,6 +1552,7 @@
         rrPath(path, x0, yTop, fw, fh, 10);
         rrPath(path, cx - webW / 2, yTop + fh - 4, webW, webH + 8, 2);
         rrPath(path, x0, yBot - 2, fw, fh, 10);
+        g.path = path;
         var hard = [
           { x: cx - webW * 0.06, y: cy - webH * 0.24, r: 27, ry: 14, label: '용접비드', type: 'weld' },
           { x: cx + webW * 0.06, y: cy + webH * 0.26, r: 27, ry: 14, label: '용접비드', type: 'weld' },
