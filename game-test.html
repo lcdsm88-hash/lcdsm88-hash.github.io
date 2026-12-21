@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>WW game test harness (temp)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #10151d; overflow: hidden; }
+  iframe { display: block; border: 0; }
+  #out { display: none; }
+</style>
+</head>
+<body>
+<iframe id="fr"></iframe>
+<pre id="out"></pre>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var width = parseInt(q.get('w') || '390', 10);
+  var height = parseInt(q.get('h') || '844', 10);
+  var mode = q.get('mode') || 'idle';
+  var pt = q.get('pt') || 'touch';
+  var src = q.get('src') || ('/index.html?t=' + Date.now() + '#game');
+  var fr = document.getElementById('fr');
+  fr.style.width = width + 'px';
+  fr.style.height = height + 'px';
+  window.__test = { mode: mode, vw: width, vh: height };
+  fr.src = src;
+
+  function sleep(t) { return new Promise(function (r) { setTimeout(r, t); }); }
+
+  function state() {
+    var d = fr.contentDocument, w = fr.contentWindow;
+    if (!d) return null;
+    var g = function (id) { return d.getElementById(id); };
+    var cv = g('gameCanvas');
+    var r = cv ? cv.getBoundingClientRect() : null;
+    return {
+      peel: g('gPeel') ? g('gPeel').textContent : null,
+      gauge: g('gGauge') ? g('gGauge').style.width : null,
+      time: g('gTime') ? g('gTime').textContent : null,
+      score: g('gScore') ? g('gScore').textContent : null,
+      combo: g('gCombo') ? g('gCombo').textContent : null,
+      turbo: g('gTurbo') ? !g('gTurbo').hidden : null,
+      introHidden: g('gIntro') ? g('gIntro').hidden : null,
+      resultHidden: g('gResult') ? g('gResult').hidden : null,
+      introTag: g('gIntroTag') ? g('gIntroTag').textContent : null,
+      introTitle: g('gIntroTitle') ? g('gIntroTitle').textContent : null,
+      introBest: g('gIntroBest') ? g('gIntroBest').textContent : null,
+      grTag: g('grTag') ? g('grTag').textContent : null,
+      grRank: g('grRank') ? g('grRank').textContent : null,
+      grTitle: g('grTitle') ? g('grTitle').textContent : null,
+      grPeel: g('grPeel') ? g('grPeel').textContent : null,
+      grTime: g('grTime') ? g('grTime').textContent : null,
+      grScore: g('grScore') ? g('grScore').textContent : null,
+      grBest: g('grBest') ? g('grBest').textContent : null,
+      grMsg: g('grMsg') ? g('grMsg').textContent : null,
+      grNextHidden: g('grNext') ? g('grNext').hidden : null,
+      grRetryText: g('grRetry') ? g('grRetry').textContent : null,
+      active: Array.prototype.map.call(d.querySelectorAll('.g-stage'), function (b) { return b.classList.contains('is-active') ? '1' : '0'; }).join(''),
+      cv: r ? { l: Math.round(r.left), t: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) } : null,
+      scrollY: w ? Math.round(w.scrollY) : null,
+      inner: w ? [w.innerWidth, w.innerHeight] : null
+    };
+  }
+  window.__state = state;
+
+  function fire(cv, type, x, y, buttons, ptType) {
+    cv.dispatchEvent(new PointerEvent(type, {
+      bubbles: true, cancelable: true, composed: true,
+      pointerId: 7, pointerType: ptType, isPrimary: true,
+      clientX: x, clientY: y,
+      button: type === 'pointermove' ? -1 : 0,
+      buttons: buttons
+    }));
+  }
+
+  function Robot(doc, win, ptType) {
+    this.cv = doc.getElementById('gameCanvas');
+    this.win = win;
+    this.pt = ptType;
+    this.on = false;
+    this.raf = null;
+    this.last = 0;
+    this.segIdx = 0;
+    this.u = 0;
+    this.rows = 15;
+    this.frames = 0;
+  }
+  Robot.prototype.pts = function () {
+    var r = this.cv.getBoundingClientRect();
+    var xa = r.left + r.width * 0.085, xb = r.left + r.width * 0.915;
+    var ya = r.top + r.height * 0.115, yb = r.top + r.height * 0.885;
+    var arr = [];
+    for (var i = 0; i < this.rows; i++) {
+      var y = ya + (yb - ya) * (i / (this.rows - 1));
+      if (i % 2 === 0) arr.push([xa, y, xb, y]); else arr.push([xb, y, xa, y]);
+    }
+    return arr;
+  };
+  Robot.prototype.start = function () {
+    var self = this;
+    this.on = true;
+    var pts = this.pts();
+    this.segIdx = 0; this.u = 0;
+    var r = this.cv.getBoundingClientRect();
+    this.speed = r.width * 1.38; // CSS px/s (월드 960 기준 약 1325px/s)
+    this.last = performance.now();
+    fire(this.cv, 'pointerdown', pts[0][0], pts[0][1], 1, this.pt);
+    var step = function (now) {
+      if (!self.on) return;
+      var dt = Math.min(0.05, (now - self.last) / 1000);
+      self.last = now;
+      self.advance(dt);
+      self.raf = self.win.requestAnimationFrame(step);
+    };
+    this.raf = this.win.requestAnimationFrame(step);
+  };
+  Robot.prototype.advance = function (dt) {
+    var pts = this.pts();
+    var dist = this.speed * dt;
+    var guard = 0;
+    while (dist > 0 && guard++ < 8) {
+      var p = pts[this.segIdx];
+      var segLen = Math.hypot(p[2] - p[0], p[3] - p[1]);
+      if (segLen < 1) { this.segIdx = (this.segIdx + 1) % pts.length; continue; }
+      var remain = (1 - this.u) * segLen;
+      var x, y;
+      if (dist < remain) {
+        this.u += dist / segLen; dist = 0;
+        x = p[0] + (p[2] - p[0]) * this.u; y = p[1] + (p[3] - p[1]) * this.u;
+      } else {
+        dist -= remain; this.u = 0; this.segIdx = (this.segIdx + 1) % pts.length;
+        var np = pts[this.segIdx]; x = np[0]; y = np[1];
+      }
+      fire(this.cv, 'pointermove', x, y, 1, this.pt);
+    }
+    this.frames++;
+  };
+  Robot.prototype.stop = function () {
+    if (!this.on) return;
+    this.on = false;
+    if (this.raf) { try { this.win.cancelAnimationFrame(this.raf); } catch (e) {} this.raf = null; }
+    var p = this.pts()[this.segIdx];
+    fire(this.cv, 'pointerup', p[0], p[1], 0, this.pt);
+  };
+
+  function waitResult(doc, win, robot, timeoutMs) {
+    return new Promise(function (resolve) {
+      var t0 = performance.now();
+      var chk = function () {
+        var res = doc.getElementById('gResult');
+        if (res && !res.hidden) { robot.stop(); resolve(true); return; }
+        if (performance.now() - t0 > timeoutMs) { robot.stop(); resolve(false); return; }
+        win.requestAnimationFrame(chk);
+      };
+      chk();
+    });
+  }
+
+  fr.addEventListener('load', function () {
+    var w = fr.contentWindow, d = fr.contentDocument;
+    (async function () {
+      await sleep(800);
+      if (mode === 'idle') {
+        var off = parseInt(q.get('off') || '80', 10);
+        w.scrollTo(0, d.getElementById('game').getBoundingClientRect().top + w.scrollY - off);
+        await sleep(400);
+        window.__test.state = state();
+        return;
+      }
+      if (mode === 'stages') {
+        w.scrollTo(0, d.getElementById('game').getBoundingClientRect().top + w.scrollY - 70);
+        await sleep(250);
+        var list = [];
+        d.querySelectorAll('.g-stage')[1].click();
+        await sleep(300); list.push(state());
+        d.querySelectorAll('.g-stage')[2].click();
+        await sleep(300); list.push(state());
+        d.querySelectorAll('.g-stage')[0].click();
+        await sleep(300); list.push(state());
+        window.__test.stages = list;
+        window.__test.state = state();
+        return;
+      }
+      d.getElementById('gStart').click();
+      await sleep(650);
+      var robot = new Robot(d, w, pt);
+      robot.start();
+      window.__test.robot = robot;
+      window.__test.started = state();
+      var until = parseInt(q.get('ms') || '30000', 10);
+      if (mode === 'run') {
+        setTimeout(function () { robot.stop(); window.__test.state = state(); window.__test.stopped = true; }, until);
+        window.__test.state = state();
+        return;
+      }
+      if (mode === 'clear') {
+        var ok = await waitResult(d, w, robot, until);
+        window.__test.cleared = ok;
+        await sleep(500);
+        window.__test.state = state();
+        if (q.get('retry') === '1') {
+          d.getElementById('grRetry').click();
+          await sleep(700);
+          window.__test.afterRetry = state();
+        }
+        return;
+      }
+      if (mode === 'chain') {
+        var rounds = [];
+        for (var i = 0; i < 3; i++) {
+          var ok2 = await waitResult(d, w, robot, until);
+          await sleep(500);
+          rounds.push({ ok: ok2, state: state() });
+          if (ok2 && i < 2) {
+            d.getElementById('grNext').click();
+            await sleep(650);
+            rounds.push({ afterNext: state() });
+            robot = new Robot(d, w, pt);
+            robot.start();
+            window.__test.robot = robot;
+          } else break;
+        }
+        window.__test.rounds = rounds;
+        window.__test.state = state();
+        return;
+      }
+    })().catch(function (e) { window.__test.error = String((e && e.stack) || e); });
+  });
+})();
+</script>
+</body>
+</html>

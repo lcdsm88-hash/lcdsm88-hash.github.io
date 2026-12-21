@@ -2109,7 +2109,7 @@
 
     /* ---------- HUD ---------- */
     function liveScore() {
-      return Math.round(peel * 100) * 20 + peakCombo * 120;
+      return Math.round(peel * 100) * 20 + Math.max(0, peakCombo - 1) * 120;
     }
     function updateHud(remaining) {
       var s = stages[stageIdx];
@@ -2375,8 +2375,9 @@
         rank = r >= 0.45 ? 'S' : (r >= 0.2 ? 'A' : 'B');
         rankBonus = rank === 'S' ? 2500 : rank === 'A' ? 1500 : 800;
       }
-      var score = Math.round(pct * 20) + Math.round(remaining * 250) + peakCombo * 120 + rankBonus;
-      if (!cleared) score = Math.round(pct * 20) + peakCombo * 120;
+      var comboBonus = Math.max(0, peakCombo - 1) * 120;
+      var score = Math.round(pct * 20) + Math.round(remaining * 250) + comboBonus + rankBonus;
+      if (!cleared) score = Math.round(pct * 20) + comboBonus;
       var prev = best[stageIdx];
       var isRecord = cleared && (!prev || score > prev.score);
       if (isRecord) {
