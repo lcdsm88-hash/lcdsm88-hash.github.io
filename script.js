@@ -1106,8 +1106,8 @@
     var W = 960, H = 600;
     var CELL = 6;
     var CLEAR_AT = 0.95;
-    var BASE_RATE = 2100;
-    var HARD_MULT = 2.4;
+    var BASE_RATE = 2600;
+    var HARD_MULT = 2.2;
     var BASE_RADIUS = 46;
     var TURBO_TIME = 4.5;
     var TURBO_RATE = 1.9;
