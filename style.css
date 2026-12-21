@@ -1401,3 +1401,55 @@ button { font: inherit; cursor: pointer; }
   .gr-cta-btns .btn { flex: 1 1 auto; padding: 10px 10px; font-size: .82rem; }
   .game-foot { font-size: .74rem; }
 }
+
+/* =========================================================
+   서비스 지역 · 소재·공정 안내 (#coverage)
+   ========================================================= */
+.coverage {
+  background:
+    radial-gradient(900px 520px at 8% 0%, rgba(255, 122, 26, .08), transparent 60%),
+    var(--bg-3);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.cov-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.cov-card {
+  position: relative; overflow: hidden;
+  background: linear-gradient(165deg, rgba(20, 36, 58, .85), rgba(9, 17, 29, .92));
+  border: 1px solid rgba(148, 170, 196, .16);
+  border-radius: var(--radius);
+  padding: 28px 26px 24px;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.cov-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 122, 26, .5);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+}
+.cov-ico {
+  display: inline-grid; place-items: center;
+  min-width: 46px; height: 46px; padding: 0 12px; margin-bottom: 16px;
+  border-radius: 12px;
+  background: rgba(255, 122, 26, .12); border: 1px solid rgba(255, 122, 26, .35);
+  color: var(--orange-hot); font-weight: 900; font-size: .95rem; letter-spacing: .02em;
+}
+.cov-card h3 { color: #fff; font-size: 1.22rem; font-weight: 800; letter-spacing: -.02em; margin-bottom: 10px; }
+.cov-card > p { color: #9db0c7; font-size: .95rem; line-height: 1.78; }
+.cov-card > p strong { color: #fff; font-weight: 800; }
+.cov-list { list-style: none; margin-top: 18px; display: grid; gap: 8px; }
+.cov-list li {
+  display: grid; grid-template-columns: 108px 1fr; gap: 12px; align-items: start;
+  padding: 11px 14px; border-radius: 12px;
+  background: rgba(255, 255, 255, .035);
+  border: 1px solid rgba(148, 170, 196, .14);
+}
+.cov-list strong { color: var(--orange-hot); font-size: .84rem; font-weight: 800; letter-spacing: .01em; padding-top: 1px; }
+.cov-list span { color: #d6e2f0; font-size: .9rem; line-height: 1.6; }
+
+@media (max-width: 860px) {
+  .cov-grid { grid-template-columns: 1fr; }
+  .cov-card { padding: 22px 18px 18px; }
+}
+@media (max-width: 600px) {
+  .cov-list li { grid-template-columns: 1fr; gap: 4px; }
+}
