@@ -1106,8 +1106,8 @@
     var W = 960, H = 600;
     var CELL = 6;
     var CLEAR_AT = 0.95;
-    var BASE_RATE = 1400;
-    var HARD_MULT = 2.6;
+    var BASE_RATE = 2100;
+    var HARD_MULT = 2.4;
     var BASE_RADIUS = 46;
     var TURBO_TIME = 4.5;
     var TURBO_RATE = 1.9;
@@ -2428,6 +2428,10 @@
       }
       updateHud(remaining);
       render(performance.now());
+      if (window.matchMedia('(max-width: 600px)').matches) {
+        try { resultEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); }
+        catch (e) { try { resultEl.scrollIntoView(); } catch (e2) {} }
+      }
     }
 
     /* ---------- 스테이지/라운드 전환 ---------- */
