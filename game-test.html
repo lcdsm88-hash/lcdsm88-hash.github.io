@@ -150,7 +150,7 @@
       var t0 = performance.now();
       var chk = function () {
         var res = doc.getElementById('gResult');
-        if (res && !res.hidden) { robot.stop(); resolve(true); return; }
+        if (res && !res.hidden) { robot.stop(); try { res.scrollIntoView({ block: 'center' }); } catch (e) {} resolve(true); return; }
         if (performance.now() - t0 > timeoutMs) { robot.stop(); resolve(false); return; }
         win.requestAnimationFrame(chk);
       };
