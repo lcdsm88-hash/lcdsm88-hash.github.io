@@ -15,7 +15,7 @@
   <meta name="google-site-verification" content="o9Uz0yEZjUmgIk_v2IaySw9ziymWAnUaZK7rwACzv5k" />
   <meta name="naver-site-verification" content="e3c21284019c5dd329dc2e42c2d434c149b3b2fd" />
   <meta name="author" content="원광쇼트산업">
-  <meta name="theme-color" content="#0b1728">
+  <meta name="theme-color" content="#070d16">
   <link rel="canonical" href="https://lcdsm88-hash.github.io/">
 
   <!-- Open Graph (네이버·페이스북·카카오톡 등 공유 미리보기) -->
@@ -36,8 +36,8 @@
   <meta name="twitter:description" content="녹제거·SUS샌딩·철판쇼트·자동차부품 쇼트·도금박리·쇼트피막·알루미늄·주물 전처리. 시흥·안산·시화공단·화성·평택 24시간 연중무휴.">
   <meta name="twitter:image" content="https://lcdsm88-hash.github.io/images/og-image.jpg">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1728'/%3E%3Cpath d='M32 10l16 9v18L32 54 16 37V19z' fill='%23ff7a1a'/%3E%3Cpath d='M32 17l10 6v12l-10 10-10-10V23z' fill='%23fff'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261220-2">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d16'/%3E%3Cpath d='M32 10l16 9v18L32 54 16 37V19z' fill='%23ff7a1a'/%3E%3Cpath d='M32 17l10 6v12l-10 10-10-10V23z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=20261221-1">
 
   <!-- 구조화 데이터: LocalBusiness (지역 업체 정보) -->
   <script type="application/ld+json">
@@ -149,10 +149,13 @@
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
 
+  <!-- 스크롤 진행률 네온 바 -->
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
   <!-- 상단 안내 바 -->
   <div class="topbar">
     <div class="container topbar-in">
-      <p class="topbar-msg">24시간 연중무휴 · 시흥·안산·시화공단 금속 쇼트·샌딩</p>
+      <p class="topbar-msg"><span class="live-dot" aria-hidden="true"></span>24시간 연중무휴 · 시흥·안산·시화공단 금속 쇼트·샌딩</p>
       <p class="topbar-links">
         <a class="phone-link" href="tel:010-2747-4369">010-2747-4369</a>
         <a class="topbar-blog" href="https://blog.naver.com/wonkwangshort" target="_blank" rel="noopener">네이버 블로그</a>
@@ -165,7 +168,7 @@
     <div class="container header-in">
       <a class="brand" href="#top" aria-label="원광쇼트산업 홈으로">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="38" height="38"><rect width="64" height="64" rx="14" fill="#0b1728"/><path d="M32 10l16 9v18L32 54 16 37V19z" fill="#ff7a1a"/><path d="M32 17l10 6v12l-10 10-10-10V23z" fill="#fff"/></svg>
+          <svg viewBox="0 0 64 64" width="38" height="38"><rect width="64" height="64" rx="14" fill="#0d1a2c"/><path d="M32 10l16 9v18L32 54 16 37V19z" fill="#ff7a1a"/><path d="M32 17l10 6v12l-10 10-10-10V23z" fill="#fff"/></svg>
         </span>
         <span class="brand-text">
           <strong>원광쇼트산업</strong>
@@ -179,11 +182,12 @@
 
       <nav class="primary-nav" id="primaryNav" aria-label="주요 메뉴">
         <ul>
-          <li><a href="#process">하는 일</a></li>
-          <li><a href="#gallery">작업 사진</a></li>
+          <li><a href="#finder">공정찾기</a></li>
+          <li><a href="#gallery">전·후 사진</a></li>
           <li><a href="#equipment">보유장비</a></li>
+          <li><a href="#strengths">강점</a></li>
           <li><a href="#location">오시는 길</a></li>
-          <li><a href="#faq">자주 묻는 질문</a></li>
+          <li><a href="#faq">FAQ</a></li>
         </ul>
         <a class="header-phone phone-link" href="tel:010-2747-4369">010-2747-4369</a>
       </nav>
@@ -191,326 +195,452 @@
   </header>
 
   <main id="main">
-    <!-- 히어로 -->
+    <!-- ============ 히어로 ============ -->
     <section class="hero" id="top" aria-labelledby="heroTitle">
+      <canvas class="hero-canvas" id="sparkCanvas" aria-hidden="true"></canvas>
       <div class="hero-bg" role="img" aria-label="원광쇼트산업 시흥 공장 내부의 대형 자동 쇼트 블라스트 설비"></div>
       <div class="hero-overlay"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
       <div class="container hero-in">
-        <h1 id="heroTitle">원광쇼트산업</h1>
-        <p class="hero-lead">
-          녹슨 철판, 용접 자국, 도금·도장 벗길 때 맡겨주시면 깨끗하게 밀어드립니다.<br>
-          24시간 돌아가니까 급한 물량이나 야간 입고도 전화 주세요.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-accent btn-call" href="tel:010-2747-4369">전화 주세요 · 010-2747-4369</a>
-          <a class="btn btn-ghost" href="#gallery">작업 전·후 사진 보기</a>
+        <div class="hero-badge">
+          <span class="pulse-ring" aria-hidden="true"></span>
+          <span class="hero-badge-txt">24시간 연중무휴 가동 중</span>
+          <span class="hero-clock" id="liveClock" aria-hidden="true">--:--:--</span>
         </div>
+
+        <h1 id="heroTitle">
+          <span class="hero-kicker">시흥·안산·시화공단 금속 표면처리</span>
+          녹을 쏘면,<br><em>금속이 산다.</em>
+        </h1>
+        <p class="hero-lead">
+          <strong>원광쇼트산업</strong>은 철판·H빔·주물부터 SUS·알루미늄·자동차부품까지 쇼트블라스트로 녹·흑피·도금을 깨끗하게 벗겨냅니다.
+          24시간 돌아가니까 급한 물량, 야간 입고도 전화 주세요.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-accent btn-call" href="tel:010-2747-4369">
+            <span class="btn-ico" aria-hidden="true">☎</span> 전화 주세요 · 010-2747-4369
+          </a>
+          <a class="btn btn-ghost" href="#finder">10초 공정찾기 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#gallery">전·후 사진 보기</a>
+        </div>
+
+        <ul class="hero-stats" aria-label="원광쇼트산업 핵심 수치">
+          <li class="hero-stat">
+            <span class="stat-num"><span class="count" data-target="24" data-decimals="0">0</span><small>시간</small></span>
+            <span class="stat-label">연중무휴 24시간 가동</span>
+          </li>
+          <li class="hero-stat">
+            <span class="stat-num"><span class="count" data-target="10" data-decimals="0">0</span><small>종</small></span>
+            <span class="stat-label">보유 쇼트·샌딩 설비</span>
+          </li>
+          <li class="hero-stat">
+            <span class="stat-num"><span class="count" data-target="0.3" data-decimals="1">0</span><small>mm</small></span>
+            <span class="stat-label">서스라운드볼 샌딩</span>
+          </li>
+          <li class="hero-stat">
+            <span class="stat-num"><span class="count" data-target="6" data-decimals="0">0</span><small>개</small></span>
+            <span class="stat-label">에이프론 노즐</span>
+          </li>
+          <li class="hero-stat">
+            <span class="stat-num stat-num--txt">당일<small>출고</small></span>
+            <span class="stat-label">소량 1개부터~대량</span>
+          </li>
+        </ul>
+
+        <p class="hero-hint"><span class="mouse-ico" aria-hidden="true"></span> 화면을 움직여 보세요 — 쇼트볼과 스파크가 튀어요</p>
       </div>
     </section>
 
-    <!-- 운영 안내 스트립 -->
-    <section class="facts" aria-label="운영 안내">
-      <div class="container facts-in">
-        <p><strong>24시간 연중무휴</strong>밤·새벽, 주말·공휴일도 전화 받습니다</p>
-        <p><strong>소량부터 대량까지</strong>부품 1개도 합니다</p>
-        <p><strong>경기 시흥시 군자천로 219</strong>시화공단 102동</p>
+    <!-- ============ 쇼트 키워드 마퀴 ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack">
+        <span class="m-item">녹 제거</span><span class="m-dot">✦</span>
+        <span class="m-item">흑피·스케일</span><span class="m-dot">✦</span>
+        <span class="m-item">용접비드</span><span class="m-dot">✦</span>
+        <span class="m-item">SUS·스텐 샌딩</span><span class="m-dot">✦</span>
+        <span class="m-item">알루미늄</span><span class="m-dot">✦</span>
+        <span class="m-item">도금박리</span><span class="m-dot">✦</span>
+        <span class="m-item">도장 전처리</span><span class="m-dot">✦</span>
+        <span class="m-item">쇼트피막</span><span class="m-dot">✦</span>
+        <span class="m-item">24시간 연중무휴</span><span class="m-dot">✦</span>
+        <span class="m-item">당일 출고</span><span class="m-dot">✦</span>
+        <span class="m-item">철판·H빔·파이프</span><span class="m-dot">✦</span>
+        <span class="m-item">주물·금형</span><span class="m-dot">✦</span>
       </div>
-    </section>
+    </div>
 
-    <!-- 하는 일 -->
-    <section class="section process" id="process" aria-labelledby="processTitle">
+    <!-- ============ 10초 공정 찾기 시뮬레이터 ============ -->
+    <section class="section finder" id="finder" aria-labelledby="finderTitle">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="processTitle">하는 일</h2>
-          <p class="sec-desc">쇼트블라스트로 금속 표면의 녹, 스케일, 도금·도장을 깨끗하게 벗겨냅니다. 부품에 맞는 설비로 작업합니다.</p>
+        <header class="sec-head reveal">
+          <p class="kicker">SMART PROCESS FINDER</p>
+          <h2 id="finderTitle">10초 만에, 내 부품 <em>맞춤 공정</em> 찾기</h2>
+          <p class="sec-desc">재질 · 원하는 표면 · 물량과 긴급도를 눌러 고르면, 원광쇼트산업의 최적 설비와 작업 포인트, 예상 공정 흐름을 바로 띄워드립니다.</p>
         </header>
 
-        <div class="process-list">
-          <article class="p-card">
-            <h3>녹 제거 · 스케일 · 용접 자국</h3>
-            <p>철판이나 부품에 앉은 녹, 흑피, 스케일, 용접비드 자국을 쇼트로 밀어냅니다. 도장·도금 전처리로 바로 쓰실 수 있습니다.</p>
-          </article>
+        <div class="finder-grid">
+          <div class="finder-steps reveal">
+            <!-- STEP 1 -->
+            <div class="fstep" data-step="1">
+              <div class="fstep-head">
+                <span class="fstep-num">01</span>
+                <div>
+                  <h3>어떤 재질인가요?</h3>
+                  <p>부품의 소재를 골라주세요.</p>
+                </div>
+              </div>
+              <div class="opt-grid opt-grid--4" role="group" aria-label="재질 선택">
+                <button class="opt" type="button" data-group="mat" data-val="steel"><span class="opt-ico">Fe</span><span class="opt-txt">철 · 주물</span></button>
+                <button class="opt" type="button" data-group="mat" data-val="sus"><span class="opt-ico">SUS</span><span class="opt-txt">SUS · 스텐</span></button>
+                <button class="opt" type="button" data-group="mat" data-val="alu"><span class="opt-ico">Al</span><span class="opt-txt">알루미늄</span></button>
+                <button class="opt" type="button" data-group="mat" data-val="plate"><span class="opt-ico">Pb</span><span class="opt-txt">도금·피막 박리</span></button>
+              </div>
+            </div>
 
-          <article class="p-card">
-            <h3>SUS · 스테인리스 샌딩</h3>
-            <p>스테인리스 부품과 구조물의 산화막, 스케일을 제거해 고른 무광 면으로 마무리합니다.</p>
-          </article>
+            <!-- STEP 2 -->
+            <div class="fstep" data-step="2">
+              <div class="fstep-head">
+                <span class="fstep-num">02</span>
+                <div>
+                  <h3>어떤 표면 상태를 원하세요?</h3>
+                  <p>지금 가장 신경 쓰이는 상태를 골라주세요.</p>
+                </div>
+              </div>
+              <div class="opt-grid opt-grid--4" role="group" aria-label="표면 상태 선택">
+                <button class="opt" type="button" data-group="surf" data-val="rust"><span class="opt-ico">01</span><span class="opt-txt">녹 · 흑피 제거</span></button>
+                <button class="opt" type="button" data-group="surf" data-val="weld"><span class="opt-ico">02</span><span class="opt-txt">용접비드 · 스케일</span></button>
+                <button class="opt" type="button" data-group="surf" data-val="prep"><span class="opt-ico">03</span><span class="opt-txt">도장 전처리</span></button>
+                <button class="opt" type="button" data-group="surf" data-val="matte"><span class="opt-ico">04</span><span class="opt-txt">무광 샌딩 마감</span></button>
+              </div>
+            </div>
 
-          <article class="p-card">
-            <h3>알루미늄 · 주물</h3>
-            <p>알루미늄 압출재, 가스관, 컨베이어 프레임과 주물 부품의 산화층과 오염을 제거합니다. 모재가 상하지 않게 부드럽게 씁니다.</p>
-          </article>
+            <!-- STEP 3 -->
+            <div class="fstep" data-step="3">
+              <div class="fstep-head">
+                <span class="fstep-num">03</span>
+                <div>
+                  <h3>물량과 긴급도는요?</h3>
+                  <p>작업 규모와 납기 긴급도를 골라주세요.</p>
+                </div>
+              </div>
+              <div class="opt-grid opt-grid--3" role="group" aria-label="물량과 긴급도 선택">
+                <button class="opt" type="button" data-group="vol" data-val="small"><span class="opt-ico">1+</span><span class="opt-txt">소량 샘플<br><small>1개부터</small></span></button>
+                <button class="opt" type="button" data-group="vol" data-val="bulk"><span class="opt-ico">▦</span><span class="opt-txt">대량 양산<br><small>팔레트·링 행거</small></span></button>
+                <button class="opt" type="button" data-group="vol" data-val="rush"><span class="opt-ico">⚡</span><span class="opt-txt">야간 · 당일 긴급<br><small>24시간 대응</small></span></button>
+              </div>
+            </div>
 
-          <article class="p-card">
-            <h3>철판 · 형강 · H빔 · 파이프</h3>
-            <p>철강 소재와 구조물의 녹, 스케일, 도막을 고르게 제거합니다. 절단면과 용접부도 같이 정리합니다.</p>
-          </article>
+            <div class="finder-progress" aria-live="polite">
+              <div class="fp-bar"><span id="finderBar"></span></div>
+              <p class="fp-text"><span id="finderCount">0</span> / 3 선택됨</p>
+            </div>
+          </div>
 
-          <article class="p-card">
-            <h3>자동차부품 쇼트</h3>
-            <p>휠, 쇼크업소버 튜브, 와샤 같은 자동차부품의 녹, 기름때, 도막을 정리합니다. 소량도 대량도 합니다.</p>
-          </article>
+          <!-- 결과 카드 -->
+          <aside class="finder-result reveal" id="finderResult" aria-live="polite" aria-labelledby="frTitle">
+            <div class="fr-placeholder" id="frPlaceholder">
+              <div class="fr-radar" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+              <h3 id="frTitle">3가지만 골라주세요</h3>
+              <p>재질 → 표면 상태 → 물량·긴급도<br>클릭하면 최적 설비와 공정을 바로 찾아드립니다.</p>
+            </div>
 
-          <article class="p-card">
-            <h3>금형 · 중장비부품 쇼트</h3>
-            <p>크고 무거운 금형, 대형 주물, 중장비부품을 행거·컨베이어·에이프론 쇼트로 처리합니다. 도금·도장 벗기기와 재사용 전 정리까지 합니다.</p>
-          </article>
+            <div class="fr-content" id="frContent" hidden>
+              <div class="fr-top">
+                <span class="fr-badge">추천 공정</span>
+                <button class="fr-reset" type="button" id="frReset">↻ 다시 고르기</button>
+              </div>
+              <div class="fr-picked" id="frPicked"></div>
+              <h3 class="fr-equip" id="frEquip">-</h3>
+              <p class="fr-desc" id="frDesc"></p>
 
-          <article class="p-card">
-            <h3>도금박리 · 도장 벗기기</h3>
-            <p>아연도금, 니켈, 크롬 도금층과 열처리 피막, 구로피막, 도장·페인트를 쇼트로 깨끗하게 벗겨냅니다. 재도금·재도장 전처리에 씁니다.</p>
-          </article>
+              <div class="fr-block">
+                <h4>추천 설비</h4>
+                <p class="fr-line" id="frMachine"></p>
+              </div>
+              <div class="fr-block">
+                <h4>예상 공정 흐름</h4>
+                <ol class="fr-flow" id="frFlow"></ol>
+              </div>
+              <div class="fr-block">
+                <h4>작업 포인트</h4>
+                <ul class="fr-points" id="frPoints"></ul>
+              </div>
+              <div class="fr-meta">
+                <p><strong>추천 입자</strong><span id="frParticle"></span></p>
+                <p><strong>예상 일정</strong><span id="frTiming"></span></p>
+              </div>
 
-          <article class="p-card">
-            <h3>쇼트피막 · 도장 전처리</h3>
-            <p>표면을 고르게 다듬어 도장, 분체도장, 아노다이징, 니켈·무전해도금, 전해연마 전에 쓸 깨끗한 면을 만듭니다.</p>
-          </article>
+              <div class="fr-actions">
+                <a class="btn btn-accent" id="frCall" href="tel:010-2747-4369">☎ 이 조건으로 전화 상담</a>
+                <div class="fr-actions-row">
+                  <a class="btn btn-outline" id="frSms" href="sms:010-2747-4369">문자로 견적 문의</a>
+                  <button class="btn btn-dark" type="button" id="frCopy">선택 내용 복사</button>
+                </div>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- 작업 전/후 갤러리 -->
+    <!-- ============ 작업 전/후 비교 갤러리 ============ -->
     <section class="section gallery" id="gallery" aria-labelledby="galleryTitle">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="galleryTitle">작업 전 / 후 사진</h2>
-          <p class="sec-desc">실제로 작업한 부품의 전·후 사진입니다. 사진을 누르면 크게 보실 수 있습니다.</p>
+        <header class="sec-head reveal">
+          <p class="kicker">BEFORE / AFTER</p>
+          <h2 id="galleryTitle">손잡이를 <em>밀어보세요</em> — 녹이 사라집니다</h2>
+          <p class="sec-desc">실제로 원광쇼트산업에서 작업한 부품입니다. 사진 한가운데 손잡이를 좌우로 드래그하면 녹슨 <strong>BEFORE</strong>에서 반짝이는 <strong>AFTER</strong>로 변하는 순간이 보입니다. <span class="zoom-hint">🔍 확대 버튼</span>을 누르면 크게 볼 수 있습니다.</p>
         </header>
 
         <div class="filter-bar" role="group" aria-label="작업 사례 분류">
-          <button class="chip is-active" data-filter="all" aria-pressed="true">전체</button>
-          <button class="chip" data-filter="rust" aria-pressed="false">녹 제거</button>
-          <button class="chip" data-filter="sus" aria-pressed="false">SUS 샌딩</button>
-          <button class="chip" data-filter="cast" aria-pressed="false">주물·알루미늄</button>
-          <button class="chip" data-filter="auto" aria-pressed="false">자동차부품</button>
-          <button class="chip" data-filter="plating" aria-pressed="false">도금·피막</button>
+          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">전체 <span class="chip-count"></span></button>
+          <button class="chip" type="button" data-filter="parts" aria-pressed="false">부품·주물 <span class="chip-count"></span></button>
+          <button class="chip" type="button" data-filter="steel" aria-pressed="false">철판·H빔 <span class="chip-count"></span></button>
+          <button class="chip" type="button" data-filter="sus" aria-pressed="false">SUS·스텐 <span class="chip-count"></span></button>
+          <button class="chip" type="button" data-filter="alu" aria-pressed="false">알루미늄 <span class="chip-count"></span></button>
+          <button class="chip" type="button" data-filter="auto" aria-pressed="false">자동차부품 <span class="chip-count"></span></button>
+          <button class="chip" type="button" data-filter="plating" aria-pressed="false">도금·피막 <span class="chip-count"></span></button>
         </div>
 
         <div class="g-grid" id="galleryGrid">
 
           <!-- 01 -->
-          <article class="g-card" data-cat="rust">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/01_rust-removal-machined-block_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="시흥 쇼트 녹제거 작업 전 – 붉은 녹과 표면 오염이 앉은 기계부품 블록 (시화공단 쇼트블라스트)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/01_rust-removal-machined-block_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="parts">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/01_rust-removal-machined-block_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="시흥 쇼트 녹제거 작업 전 – 붉은 녹과 표면 오염이 앉은 기계부품 블록 (시화공단 쇼트블라스트)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/01_rust-removal-machined-block_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="시흥 쇼트 녹제거 작업 후 – 균일한 무광 표면으로 마무리된 기계부품 블록 (안산·시화공단 행거쇼트)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="기계부품 블록 녹 제거 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="기계부품 블록 녹 제거 크게 보기">확대</button>
             </div>
             <div class="g-body">
-              <span class="g-cat">녹 제거</span>
+              <span class="g-cat">녹 제거 · 행거쇼트</span>
               <h3>기계부품 블록 녹 제거 (행거쇼트)</h3>
               <p>붉은 녹과 표면 오염이 앉은 기계부품 블록을 행거에 걸어 쇼트했습니다. 녹을 걷어내고 표면을 고른 무광으로 마무리했습니다.</p>
             </div>
           </article>
 
           <!-- 02 -->
-          <article class="g-card" data-cat="rust">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/02_rust-removal-machined-blocks_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="시화공단 쇼트 작업 전 – 팔레트에 쌓인 녹슨 기계부품 블록 여러 개 (안산·시흥 쇼트)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/02_rust-removal-machined-blocks_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="parts">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/02_rust-removal-machined-blocks_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="시화공단 쇼트 작업 전 – 팔레트에 쌓인 녹슨 기계부품 블록 여러 개 (안산·시흥 쇼트)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/02_rust-removal-machined-blocks_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="시흥 쇼트 녹제거 작업 후 – 표면이 균일하게 처리된 기계부품 블록 (시화공단 행거쇼트)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="기계부품 블록 대량 녹 제거 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="기계부품 블록 대량 녹 제거 크게 보기">확대</button>
             </div>
             <div class="g-body">
-              <span class="g-cat">녹 제거</span>
+              <span class="g-cat">녹 제거 · 행거쇼트</span>
               <h3>기계부품 블록 대량 녹 제거</h3>
               <p>팔레트에 쌓여 있던 블록 여러 개를 행거에 걸어 한 번에 작업했습니다. 작업 후 표면은 균일한 무광으로 마무리됩니다.</p>
             </div>
           </article>
 
           <!-- 03 -->
-          <article class="g-card" data-cat="rust">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/03_rust-removal-heavy-ring_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="시흥 쇼트 녹제거 작업 전 – 녹슨 대형 철강 링·플랜지 (시화공단 쇼트블라스트)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/03_rust-removal-heavy-ring_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="steel">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/03_rust-removal-heavy-ring_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="시흥 쇼트 녹제거 작업 전 – 녹슨 대형 철강 링·플랜지 (시화공단 쇼트블라스트)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/03_rust-removal-heavy-ring_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="시흥 쇼트 녹제거 작업 후 – 깨끗해진 대형 철강 링·플랜지 (안산·시화공단 샌딩블라스트)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="대형 철강 링·플랜지 녹 제거 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="대형 철강 링·플랜지 녹 제거 크게 보기">확대</button>
             </div>
             <div class="g-body">
-              <span class="g-cat">녹 제거</span>
+              <span class="g-cat">녹 제거 · 철판·구조물</span>
               <h3>대형 철강 링·플랜지 녹 제거</h3>
               <p>두껍게 앉은 녹을 쇼트블라스트로 벗겨냈습니다. 도장 전처리로 바로 쓰실 수 있는 면입니다.</p>
             </div>
           </article>
 
           <!-- 04 -->
-          <article class="g-card" data-cat="rust">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/04_rust-removal-gear-parts_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="시흥 쇼트 녹제거 작업 전 – 녹슨 원통형 기어 부품 (안산 쇼트블라스트 의뢰)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/04_rust-removal-gear-parts_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="parts">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/04_rust-removal-gear-parts_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="시흥 쇼트 녹제거 작업 전 – 녹슨 원통형 기어 부품 (안산 쇼트블라스트 의뢰)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/04_rust-removal-gear-parts_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="시흥 쇼트 녹제거 작업 후 – 깨끗해진 원통형 기어 부품 (시화공단 샌딩블라스트)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="기어·원통형 부품 녹 제거 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="기어·원통형 부품 녹 제거 크게 보기">확대</button>
             </div>
             <div class="g-body">
-              <span class="g-cat">녹 제거</span>
+              <span class="g-cat">녹 제거 · 부품</span>
               <h3>기어·원통형 부품 녹 제거</h3>
               <p>구멍 안쪽과 모서리까지 샌딩으로 마무리했습니다. 도장·도금이 잘 붙는 면이 됐습니다.</p>
             </div>
           </article>
 
           <!-- 05 -->
-          <article class="g-card" data-cat="rust">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/05_rust-removal-steel-frame_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="시화공단 쇼트 작업 전 – 녹슨 대형 철 구조물 프레임 (안산 쇼트)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/05_rust-removal-steel-frame_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="steel">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/05_rust-removal-steel-frame_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="시화공단 쇼트 작업 전 – 녹슨 대형 철 구조물 프레임 (안산 쇼트)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/05_rust-removal-steel-frame_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="시화공단 쇼트 작업 후 – 깨끗해진 대형 철 구조물 프레임 (시흥 샌딩블라스트)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="대형 철 구조물 프레임 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="대형 철 구조물 프레임 크게 보기">확대</button>
             </div>
             <div class="g-body">
-              <span class="g-cat">녹 제거</span>
+              <span class="g-cat">녹 제거 · 철판·구조물</span>
               <h3>대형 철 구조물 프레임</h3>
               <p>철제 프레임의 녹과 오염을 걷어내고 구조물 전체를 고르게 정리했습니다.</p>
             </div>
           </article>
 
           <!-- 06 -->
-          <article class="g-card" data-cat="rust">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/06_rust-removal-pipe-elbow_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="안산 쇼트 녹제거 전 – 녹슨 쇠파이프 엘보 (시흥 쇼트 샌딩)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/06_rust-removal-pipe-elbow_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="steel">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/06_rust-removal-pipe-elbow_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="안산 쇼트 녹제거 전 – 녹슨 쇠파이프 엘보 (시흥 쇼트 샌딩)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/06_rust-removal-pipe-elbow_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="안산 쇼트 녹제거 후 – 새것처럼 깨끗해진 쇠파이프 엘보 (시화공단 쇼트블라스트)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="쇠파이프 엘보 녹 제거 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="쇠파이프 엘보 녹 제거 크게 보기">확대</button>
             </div>
             <div class="g-body">
-              <span class="g-cat">녹 제거</span>
+              <span class="g-cat">녹 제거 · 파이프</span>
               <h3>쇠파이프 엘보 녹 제거</h3>
               <p>녹슨 곡관을 새 파이프처럼 깨끗하게 처리했습니다.</p>
             </div>
           </article>
 
           <!-- 07 -->
-          <article class="g-card" data-cat="sus">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/07_sus-sanding-auger-screw_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="SUS 샌딩 전 – 스테인리스 오거 스크류 부품 (시흥·안산 스테인레스 샌딩)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/07_sus-sanding-auger-screw_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="sus">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/07_sus-sanding-auger-screw_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="SUS 샌딩 전 – 스테인리스 오거 스크류 부품 (시흥·안산 스테인레스 샌딩)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/07_sus-sanding-auger-screw_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="SUS 샌딩 후 – 균일한 무광 표면의 스테인리스 오거 스크류 (시화공단 SUS 샌딩)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="스테인리스 오거 스크류 샌딩 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="스테인리스 오거 스크류 샌딩 크게 보기">확대</button>
             </div>
             <div class="g-body">
-              <span class="g-cat">SUS · 스테인레스 샌딩</span>
+              <span class="g-cat">SUS · 스테인리스 샌딩</span>
               <h3>스테인리스 오거 스크류 샌딩</h3>
               <p>산화층과 오염을 없애고 고른 무광 면으로 마무리했습니다.</p>
             </div>
           </article>
 
           <!-- 08 -->
-          <article class="g-card" data-cat="sus">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/08_sus-sanding-pole-pipe_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="SUS 샌딩 전 – 얼룩진 스테인리스 기둥·파이프 (안산 스테인레스 샌딩)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/08_sus-sanding-pole-pipe_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="sus">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/08_sus-sanding-pole-pipe_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="SUS 샌딩 전 – 얼룩진 스테인리스 기둥·파이프 (안산 스테인레스 샌딩)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/08_sus-sanding-pole-pipe_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="SUS 샌딩 후 – 깔끔한 스테인리스 기둥·파이프 (시흥 SUS 샌딩)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="SUS 기둥·파이프 샌딩 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="SUS 기둥·파이프 샌딩 크게 보기">확대</button>
             </div>
             <div class="g-body">
-              <span class="g-cat">SUS · 스테인레스 샌딩</span>
+              <span class="g-cat">SUS · 스테인리스 샌딩</span>
               <h3>SUS 기둥·파이프 샌딩</h3>
               <p>원형 기둥과 파이프의 스케일과 얼룩을 샌딩으로 제거했습니다.</p>
             </div>
           </article>
 
           <!-- 09 -->
-          <article class="g-card" data-cat="sus">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/09_sus-sanding-drain-pipe_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="SUS 배수관 쇼트 작업 전 – 스테인리스 배관 구조물 (시화공단 스테인레스 샌딩)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/09_sus-sanding-drain-pipe_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="sus">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/09_sus-sanding-drain-pipe_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="SUS 배수관 쇼트 작업 전 – 스테인리스 배관 구조물 (시화공단 스테인레스 샌딩)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/09_sus-sanding-drain-pipe_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="SUS 배수관 쇼트 작업 후 – 균일하게 마감된 스테인리스 배관 (안산 SUS 샌딩)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="SUS 배수관·배관 구조물 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="SUS 배수관·배관 구조물 크게 보기">확대</button>
             </div>
             <div class="g-body">
-              <span class="g-cat">SUS · 스테인레스 샌딩</span>
+              <span class="g-cat">SUS · 스테인리스 샌딩</span>
               <h3>SUS 배수관·배관 구조물</h3>
               <p>배관 구조물 전체를 쇼트로 처리했습니다. 용접 부위까지 고르게 마감했습니다.</p>
             </div>
           </article>
 
           <!-- 10 -->
-          <article class="g-card" data-cat="sus">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/10_sus-casting-shot_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="SUS 주물 쇼트 전 – 거친 스테인리스 주물 케이싱 (시흥·안산 주물 쇼트)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/10_sus-casting-shot_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="sus">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/10_sus-casting-shot_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="SUS 주물 쇼트 전 – 거친 스테인리스 주물 케이싱 (시흥·안산 주물 쇼트)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/10_sus-casting-shot_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="SUS 주물 쇼트 후 – 매끄러워진 스테인리스 주물 케이싱 (스테인레스 샌딩)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="SUS 주물 케이싱 샌딩 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="SUS 주물 케이싱 샌딩 크게 보기">확대</button>
             </div>
             <div class="g-body">
-              <span class="g-cat">SUS · 스테인레스 샌딩</span>
-              <h3>SUS 주물 쇼트 샌딩</h3>
+              <span class="g-cat">SUS · 스테인리스 샌딩</span>
+              <h3>SUS 주물 케이싱 샌딩</h3>
               <p>주물 표면의 모래와 산화층을 제거해 매끄럽게 마무리했습니다.</p>
             </div>
           </article>
 
           <!-- 11 -->
-          <article class="g-card" data-cat="cast">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/11_casting-housing-shot_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="주물 쇼트 작업 전 – 주물 하우징 부품 (시화공단·반월공단 주물 쇼트)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/11_casting-housing-shot_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="parts">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/11_casting-housing-shot_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="주물 쇼트 작업 전 – 주물 하우징 부품 (시화공단·반월공단 주물 쇼트)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/11_casting-housing-shot_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="주물 쇼트 작업 후 – 깔끔하게 표면처리된 주물 하우징 부품 (안산 쇼트)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="주물 하우징 부품 쇼트 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="주물 하우징 부품 쇼트 크게 보기">확대</button>
             </div>
             <div class="g-body">
               <span class="g-cat">주물 · 알루미늄</span>
@@ -520,18 +650,19 @@
           </article>
 
           <!-- 12 -->
-          <article class="g-card" data-cat="cast">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/12_aluminum-gas-pipe-shot_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="알루미늄 쇼트 전 – 얼룩진 알루미늄 가스관 (시흥 알루미늄 쇼트)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/12_aluminum-gas-pipe-shot_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="alu">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/12_aluminum-gas-pipe-shot_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="알루미늄 쇼트 전 – 얼룩진 알루미늄 가스관 (시흥 알루미늄 쇼트)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/12_aluminum-gas-pipe-shot_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="알루미늄 쇼트 후 – 고른 표면의 알루미늄 가스관 (안산 알미늄 샌딩)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="알루미늄 가스관 쇼트 샌딩 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="알루미늄 가스관 쇼트 샌딩 크게 보기">확대</button>
             </div>
             <div class="g-body">
               <span class="g-cat">주물 · 알루미늄</span>
@@ -541,18 +672,19 @@
           </article>
 
           <!-- 13 -->
-          <article class="g-card" data-cat="cast">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/13_fish-mold-casting-shot_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="붕어빵틀 주물 쇼트 전 – 부식되고 검게 변한 붕어빵틀 (시흥 주물 샌딩)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/13_fish-mold-casting-shot_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="parts">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/13_fish-mold-casting-shot_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="붕어빵틀 주물 쇼트 전 – 부식되고 검게 변한 붕어빵틀 (시흥 주물 샌딩)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/13_fish-mold-casting-shot_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="붕어빵틀 주물 쇼트 후 – 깨끗해진 붕어빵틀 표면 (안산 주물 쇼트)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="붕어빵틀 주물 표면처리 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="붕어빵틀 주물 표면처리 크게 보기">확대</button>
             </div>
             <div class="g-body">
               <span class="g-cat">주물 · 알루미늄</span>
@@ -562,18 +694,19 @@
           </article>
 
           <!-- 14 -->
-          <article class="g-card" data-cat="cast">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/14_aluminum-conveyor-frame-shot_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="알루미늄 컨베이어 쇼트 전 – 오염된 알루미늄 프레임 (시화공단 알루미늄 쇼트)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/14_aluminum-conveyor-frame-shot_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="alu">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/14_aluminum-conveyor-frame-shot_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="알루미늄 컨베이어 쇼트 전 – 오염된 알루미늄 프레임 (시화공단 알루미늄 쇼트)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/14_aluminum-conveyor-frame-shot_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="알루미늄 컨베이어 쇼트 후 – 균일한 알루미늄 표면 (안산 알미늄 샌딩)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="알루미늄 컨베이어 프레임 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="알루미늄 컨베이어 프레임 크게 보기">확대</button>
             </div>
             <div class="g-body">
               <span class="g-cat">주물 · 알루미늄</span>
@@ -583,18 +716,19 @@
           </article>
 
           <!-- 15 -->
-          <article class="g-card" data-cat="auto">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/15_auto-parts-mass-shot_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="자동차부품 쇼트 전 – 녹슨 자동차 와샤 소형 부품 대량 작업 (시흥 자동차부품 쇼트)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/15_auto-parts-mass-shot_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="auto">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/15_auto-parts-mass-shot_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="자동차부품 쇼트 전 – 녹슨 자동차 와샤 소형 부품 대량 작업 (시흥 자동차부품 쇼트)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/15_auto-parts-mass-shot_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="자동차부품 쇼트 후 – 반짝이는 자동차 와샤 소형 부품 대량 작업 (안산 자동차부품 쇼트)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="자동차부품 와샤류 쇼트 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="자동차부품 와샤류 쇼트 크게 보기">확대</button>
             </div>
             <div class="g-body">
               <span class="g-cat">자동차부품</span>
@@ -604,18 +738,19 @@
           </article>
 
           <!-- 16 -->
-          <article class="g-card" data-cat="auto">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/16_auto-wheel-aluminum-shot_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="자동차 휠 쇼트 전 – 오염된 알루미늄 자동차 휠 (시흥 알미늄 쇼트)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/16_auto-wheel-aluminum-shot_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="auto alu">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/16_auto-wheel-aluminum-shot_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="자동차 휠 쇼트 전 – 오염된 알루미늄 자동차 휠 (시흥 알미늄 쇼트)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/16_auto-wheel-aluminum-shot_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="자동차 휠 쇼트 후 – 깨끗해진 알루미늄 자동차 휠 (안산 자동차부품 쇼트)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="자동차 휠 알루미늄 쇼트 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="자동차 휠 알루미늄 쇼트 크게 보기">확대</button>
             </div>
             <div class="g-body">
               <span class="g-cat">자동차부품</span>
@@ -625,18 +760,19 @@
           </article>
 
           <!-- 17 -->
-          <article class="g-card" data-cat="auto">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/17_shock-absorber-tube-rust-removal_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="쇼크업소버 튜브 쇼트 전 – 붉은 녹이 슨 자동차 완충기 튜브 (시흥 녹제거)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/17_shock-absorber-tube-rust-removal_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="auto">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/17_shock-absorber-tube-rust-removal_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="쇼크업소버 튜브 쇼트 전 – 붉은 녹이 슨 자동차 완충기 튜브 (시흥 녹제거)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/17_shock-absorber-tube-rust-removal_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="쇼크업소버 튜브 쇼트 후 – 매끈해진 자동차 완충기 튜브 (시흥·안산 샌딩블라스트)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="쇼크업소버 튜브 녹 제거 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="쇼크업소버 튜브 녹 제거 크게 보기">확대</button>
             </div>
             <div class="g-body">
               <span class="g-cat">자동차부품</span>
@@ -646,18 +782,19 @@
           </article>
 
           <!-- 18 -->
-          <article class="g-card" data-cat="plating">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/18_plating-removal-steel-bars_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="도금 벗기기 전 – 도금·코팅 피막이 올라간 철봉 (시흥 도금벗기기)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/18_plating-removal-steel-bars_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="plating">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/18_plating-removal-steel-bars_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="도금 벗기기 전 – 도금·코팅 피막이 올라간 철봉 (시흥 도금벗기기)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/18_plating-removal-steel-bars_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="도금 벗기기 후 – 깨끗하게 박리된 철봉 (안산 도금벗기기·쇼트)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="도금·코팅 피막 벗기기 철봉 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="도금·코팅 피막 벗기기 철봉 크게 보기">확대</button>
             </div>
             <div class="g-body">
               <span class="g-cat">도금 · 피막 벗기기</span>
@@ -667,18 +804,19 @@
           </article>
 
           <!-- 19 -->
-          <article class="g-card" data-cat="plating">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/19_zinc-plating-removal-plate_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="아연도금 벗기기 전 – 아연도금된 판재 (시화공단 도금벗기기)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/19_zinc-plating-removal-plate_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="plating">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/19_zinc-plating-removal-plate_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="아연도금 벗기기 전 – 아연도금된 판재 (시화공단 도금벗기기)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/19_zinc-plating-removal-plate_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="아연도금 벗기기 후 – 도금층이 제거된 판재 (시흥 쇼트 샌딩)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="아연도금 벗기기 판재 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="아연도금 벗기기 판재 크게 보기">확대</button>
             </div>
             <div class="g-body">
               <span class="g-cat">도금 · 피막 벗기기</span>
@@ -688,18 +826,19 @@
           </article>
 
           <!-- 20 -->
-          <article class="g-card" data-cat="plating">
-            <div class="g-pair">
-              <figure>
-                <img src="images/gallery/20_heat-treatment-film-removal_before.jpg" width="640" height="800" loading="lazy" decoding="async"
-                     alt="열처리 피막 제거 전 – 검게 그을린 열처리 부품 (안산 쇼트블라스트)">
-                <figcaption>BEFORE</figcaption>
-              </figure>
-              <figure>
-                <img src="images/gallery/20_heat-treatment-film-removal_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+          <article class="g-card reveal" data-tags="plating">
+            <div class="g-compare" data-compare>
+              <img class="g-before" src="images/gallery/20_heat-treatment-film-removal_before.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="열처리 피막 제거 전 – 검게 그을린 열처리 부품 (안산 쇼트블라스트)">
+              <div class="g-after-wrap">
+                <img class="g-after" src="images/gallery/20_heat-treatment-film-removal_after.jpg" width="640" height="800" loading="lazy" decoding="async"
                      alt="열처리 피막 제거 후 – 깨끗해진 열처리 부품 (시흥·안산 쇼트피막 작업)">
-                <figcaption>AFTER</figcaption>
-              </figure>
+              </div>
+              <span class="g-label g-label-before">BEFORE</span>
+              <span class="g-label g-label-after">AFTER</span>
+              <div class="g-handle" aria-hidden="true"><span>↔</span></div>
+              <input class="g-range" type="range" min="0" max="100" value="50" aria-label="열처리 피막·스케일 제거 전·후 비교 슬라이더">
+              <button class="g-zoom" type="button" data-zoom aria-label="열처리 피막·스케일 제거 크게 보기">확대</button>
             </div>
             <div class="g-body">
               <span class="g-cat">도금 · 피막 벗기기</span>
@@ -708,130 +847,245 @@
             </div>
           </article>
 
+          <!-- 21 (추가 AFTER) -->
+          <article class="g-card reveal" data-tags="parts">
+            <div class="g-compare is-single" data-compare>
+              <img class="g-before" src="images/gallery/21_bright-plate-machined-plates_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="원광쇼트산업 작업 후 – 브라이트하게 마감된 가공 플레이트 2장 (시화공단 쇼트 마감)">
+              <span class="g-label g-label-after g-label-solo">AFTER</span>
+              <button class="g-zoom" type="button" data-zoom aria-label="브라이트 플레이트 마감 크게 보기">확대</button>
+            </div>
+            <div class="g-body">
+              <span class="g-cat">AFTER · 표면 마감</span>
+              <h3>브라이트 플레이트 마감 (가공 플레이트)</h3>
+              <p>가공 홈과 구멍 안쪽까지 고르게 다듬어 은빛 무광으로 마무리한 플레이트입니다.</p>
+            </div>
+          </article>
+
+          <!-- 22 (추가 AFTER) -->
+          <article class="g-card reveal" data-tags="parts">
+            <div class="g-compare is-single" data-compare>
+              <img class="g-before" src="images/gallery/22_bright-plate-perforated-plate_after.jpg" width="640" height="800" loading="lazy" decoding="async"
+                   alt="원광쇼트산업 작업 후 – 반짝이는 은빛으로 마감된 타공 플레이트 (시화공단 쇼트 마감)">
+              <span class="g-label g-label-after g-label-solo">AFTER</span>
+              <button class="g-zoom" type="button" data-zoom aria-label="타공 플레이트 마감 크게 보기">확대</button>
+            </div>
+            <div class="g-body">
+              <span class="g-cat">AFTER · 표면 마감</span>
+              <h3>타공 플레이트 마감</h3>
+              <p>타공 구멍 주변과 표면을 균일하게 정리해 반짝이는 은빛 마감으로 마무리했습니다.</p>
+            </div>
+          </article>
+
         </div>
         <p class="g-empty" id="galleryEmpty" hidden>해당 분류의 사례가 없습니다.</p>
       </div>
     </section>
 
-    <!-- 보유장비 -->
+    <!-- ============ 보유장비 쇼케이스 ============ -->
     <section class="section equipment" id="equipment" aria-labelledby="equipTitle">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="equipTitle">보유장비</h2>
-          <p class="sec-desc">대형 행거쇼트기부터 에이프론 쇼트기(노즐 6개)까지, 부품 크기와 모양에 맞춰 작업할 수 있는 설비를 갖추고 있습니다. 사진을 누르면 크게 보실 수 있습니다.</p>
+        <header class="sec-head reveal">
+          <p class="kicker">FACILITY · 10종 설비</p>
+          <h2 id="equipTitle">부품 모양에 맞는 <em>10종 설비</em>를 갖췄습니다</h2>
+          <p class="sec-desc">대형 행거쇼트기부터 에이프론 쇼트기(노즐 6개)까지. 장비를 눌러 상세 스펙과 어울리는 부품을 확인해 보세요.</p>
         </header>
 
-        <ul class="equip-tags" aria-label="주요 보유 장비">
-          <li>대형 행거쇼트기</li>
-          <li>중형 행거쇼트기</li>
-          <li>컨베이어 쇼트기</li>
-          <li>에이프론 쇼트기 · 노즐 6개</li>
-        </ul>
+        <div class="filter-bar equip-filter" role="group" aria-label="보유장비 분류">
+          <button class="chip is-active" type="button" data-ecat="all" aria-pressed="true">전체 <span class="chip-count"></span></button>
+          <button class="chip" type="button" data-ecat="large" aria-pressed="false">대형 행거 <span class="chip-count"></span></button>
+          <button class="chip" type="button" data-ecat="medium" aria-pressed="false">중형 행거 <span class="chip-count"></span></button>
+          <button class="chip" type="button" data-ecat="conveyor" aria-pressed="false">컨베이어 <span class="chip-count"></span></button>
+          <button class="chip" type="button" data-ecat="apron" aria-pressed="false">에이프론 <span class="chip-count"></span></button>
+          <button class="chip" type="button" data-ecat="factory" aria-pressed="false">공장 <span class="chip-count"></span></button>
+        </div>
 
-        <div class="equip-grid">
-          <figure class="equip-card">
-            <button class="equip-photo" type="button" aria-label="대형 행거쇼트기 사진 크게 보기">
-              <img src="images/equipment/equip-hanger-large-front.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 대형 행거쇼트기 – 시흥 공장 대형 쇼트 설비 정면">
-              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+        <div class="equip-grid" id="equipGrid">
+          <article class="equip-card reveal" data-ecat="large">
+            <button class="equip-btn" type="button" data-equip="hanger-large-front" aria-label="대형 행거쇼트기 상세 스펙 보기">
+              <span class="equip-media">
+                <img src="images/equipment/equip-hanger-large-front.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 대형 행거쇼트기 – 시흥 공장 대형 쇼트 설비 정면">
+                <span class="equip-tag">대형 행거</span>
+                <span class="equip-more">스펙 보기 <i>+</i></span>
+              </span>
+              <span class="equip-body">
+                <strong>대형 행거쇼트기</strong>
+                <span class="equip-desc">철골·H빔·중장비부품처럼 크고 무거운 것을 매달아 쏘는 대형 챔버입니다.</span>
+              </span>
             </button>
-            <figcaption><strong>대형 행거쇼트기</strong><span class="equip-desc">철골·H빔·중장비부품처럼 크고 무거운 것을 매달아 쏘는 대형 챔버입니다.</span></figcaption>
-          </figure>
-          <figure class="equip-card">
-            <button class="equip-photo" type="button" aria-label="대형 행거쇼트기 호이스트·집진 설비 사진 크게 보기">
-              <img src="images/equipment/equip-hanger-large-side.jpg" width="960" height="539" loading="lazy" decoding="async" alt="원광쇼트산업 대형 행거쇼트기 호이스트·집진 설비 – 시화공단 쇼트">
-              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+          </article>
+
+          <article class="equip-card reveal" data-ecat="large">
+            <button class="equip-btn" type="button" data-equip="hanger-large-side" aria-label="대형 행거쇼트기 호이스트·집진 쪽 상세 스펙 보기">
+              <span class="equip-media">
+                <img src="images/equipment/equip-hanger-large-side.jpg" width="960" height="539" loading="lazy" decoding="async" alt="원광쇼트산업 대형 행거쇼트기 호이스트·집진 설비 – 시화공단 쇼트">
+                <span class="equip-tag">대형 행거</span>
+                <span class="equip-more">스펙 보기 <i>+</i></span>
+              </span>
+              <span class="equip-body">
+                <strong>대형 행거쇼트기 · 호이스트·집진 쪽</strong>
+                <span class="equip-desc">호이스트로 무거운 부품을 올리고, 사이클론 집진기로 분진을 빼냅니다.</span>
+              </span>
             </button>
-            <figcaption><strong>대형 행거쇼트기 · 호이스트·집진 쪽</strong><span class="equip-desc">호이스트로 무거운 부품을 올리고, 사이클론 집진기로 분진을 빼냅니다.</span></figcaption>
-          </figure>
-          <figure class="equip-card">
-            <button class="equip-photo" type="button" aria-label="컨베이어 쇼트기 사진 크게 보기">
-              <img src="images/equipment/equip-conveyor.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 컨베이어 쇼트기 – 링 행거에 부품을 걸어 대량 작업">
-              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+          </article>
+
+          <article class="equip-card reveal" data-ecat="conveyor">
+            <button class="equip-btn" type="button" data-equip="conveyor" aria-label="컨베이어 쇼트기 상세 스펙 보기">
+              <span class="equip-media">
+                <img src="images/equipment/equip-conveyor.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 컨베이어 쇼트기 – 링 행거에 부품을 걸어 대량 작업">
+                <span class="equip-tag">컨베이어</span>
+                <span class="equip-more">스펙 보기 <i>+</i></span>
+              </span>
+              <span class="equip-body">
+                <strong>컨베이어 쇼트기</strong>
+                <span class="equip-desc">작은 부품을 링 행거에 여러 개 걸어 한 번에 쏩니다. 대량 작업에 좋습니다.</span>
+              </span>
             </button>
-            <figcaption><strong>컨베이어 쇼트기</strong><span class="equip-desc">작은 부품을 링 행거에 여러 개 걸어 한 번에 쏩니다. 대량 작업에 좋습니다.</span></figcaption>
-          </figure>
-          <figure class="equip-card">
-            <button class="equip-photo" type="button" aria-label="중형 행거쇼트기 사진 크게 보기">
-              <img src="images/equipment/equip-hanger-medium.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 중형 행거쇼트기 – 시흥·안산 중소형 부품 쇼트">
-              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+          </article>
+
+          <article class="equip-card reveal" data-ecat="medium">
+            <button class="equip-btn" type="button" data-equip="hanger-medium" aria-label="중형 행거쇼트기 상세 스펙 보기">
+              <span class="equip-media">
+                <img src="images/equipment/equip-hanger-medium.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 중형 행거쇼트기 – 시흥·안산 중소형 부품 쇼트">
+                <span class="equip-tag">중형 행거</span>
+                <span class="equip-more">스펙 보기 <i>+</i></span>
+              </span>
+              <span class="equip-body">
+                <strong>중형 행거쇼트기</strong>
+                <span class="equip-desc">중간 크기 부품용 챔버입니다. 걸이대에 걸어 넣고 안에서 고르게 쏩니다.</span>
+              </span>
             </button>
-            <figcaption><strong>중형 행거쇼트기</strong><span class="equip-desc">중간 크기 부품용 챔버입니다. 걸이대에 걸어 넣고 안에서 고르게 쏩니다.</span></figcaption>
-          </figure>
-          <figure class="equip-card">
-            <button class="equip-photo" type="button" aria-label="에이프론 쇼트기 사진 크게 보기">
-              <img src="images/equipment/equip-apron.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 에이프론 쇼트기·에이프론 샌딩기(노즐 6개)">
-              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+          </article>
+
+          <article class="equip-card reveal" data-ecat="apron">
+            <button class="equip-btn" type="button" data-equip="apron" aria-label="에이프론 쇼트기 상세 스펙 보기">
+              <span class="equip-media">
+                <img src="images/equipment/equip-apron.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 에이프론 쇼트기·에이프론 샌딩기(노즐 6개)">
+                <span class="equip-tag">에이프론</span>
+                <span class="equip-more">스펙 보기 <i>+</i></span>
+              </span>
+              <span class="equip-body">
+                <strong>에이프론 쇼트기</strong>
+                <span class="equip-desc">노즐 6개가 달린 에이프론 샌딩기입니다. 문을 열고 넣어 고르게 쏩니다.</span>
+              </span>
             </button>
-            <figcaption><strong>에이프론 쇼트기</strong><span class="equip-desc">노즐 6개가 달린 에이프론 샌딩기입니다. 문을 열고 넣어 고르게 쏩니다.</span></figcaption>
-          </figure>
-          <figure class="equip-card">
-            <button class="equip-photo" type="button" aria-label="공장 전경 사진 크게 보기">
-              <img src="images/equipment/equip-factory-wide.jpg" width="960" height="432" loading="lazy" decoding="async" alt="원광쇼트산업 시흥 공장 전경 – 쇼트·샌딩 설비 라인 (시화공단·반월공단 쇼트)">
-              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+          </article>
+
+          <article class="equip-card reveal" data-ecat="large">
+            <button class="equip-btn" type="button" data-equip="hanger-large-door" aria-label="대형 행거쇼트기 도어 쪽 상세 스펙 보기">
+              <span class="equip-media">
+                <img src="images/equipment/equip-hanger-large-door.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 대형 행거쇼트기 도어 쪽 – 큰 부품용 쇼트 챔버">
+                <span class="equip-tag">대형 행거</span>
+                <span class="equip-more">스펙 보기 <i>+</i></span>
+              </span>
+              <span class="equip-body">
+                <strong>대형 행거쇼트기 · 도어 쪽</strong>
+                <span class="equip-desc">큰 도어를 열면 챔버가 넓게 열립니다. 부피가 큰 부품도 통째로 들어갑니다.</span>
+              </span>
             </button>
-            <figcaption><strong>공장 전경</strong><span class="equip-desc">시흥 공장 전경입니다. 쇼트·샌딩 설비가 한 라인에 들어서 있습니다.</span></figcaption>
-          </figure>
-          <figure class="equip-card">
-            <button class="equip-photo" type="button" aria-label="대형 행거쇼트기 도어 쪽 사진 크게 보기">
-              <img src="images/equipment/equip-hanger-large-door.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 대형 행거쇼트기 도어 쪽 – 큰 부품용 쇼트 챔버">
-              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+          </article>
+
+          <article class="equip-card reveal" data-ecat="medium">
+            <button class="equip-btn" type="button" data-equip="hanger-medium-front" aria-label="중형 행거쇼트기 작업구 상세 스펙 보기">
+              <span class="equip-media">
+                <img src="images/equipment/equip-hanger-medium-front.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 중형 행거쇼트기 작업구 – 메쉬 벨트 투입구">
+                <span class="equip-tag">중형 행거</span>
+                <span class="equip-more">스펙 보기 <i>+</i></span>
+              </span>
+              <span class="equip-body">
+                <strong>중형 행거쇼트기 · 작업구</strong>
+                <span class="equip-desc">작업구 안쪽입니다. 메쉬 벨트 위로 부품이 들어갔다 나옵니다.</span>
+              </span>
             </button>
-            <figcaption><strong>대형 행거쇼트기 · 도어 쪽</strong><span class="equip-desc">큰 도어를 열면 챔버가 넓게 열립니다. 부피가 큰 부품도 통째로 들어갑니다.</span></figcaption>
-          </figure>
-          <figure class="equip-card">
-            <button class="equip-photo" type="button" aria-label="중형 행거쇼트기 작업구 사진 크게 보기">
-              <img src="images/equipment/equip-hanger-medium-front.jpg" width="720" height="960" loading="lazy" decoding="async" alt="원광쇼트산업 중형 행거쇼트기 작업구 – 메쉬 벨트 투입구">
-              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+          </article>
+
+          <article class="equip-card reveal" data-ecat="factory">
+            <button class="equip-btn" type="button" data-equip="factory-wide" aria-label="공장 전경 상세 스펙 보기">
+              <span class="equip-media">
+                <img src="images/equipment/equip-factory-wide.jpg" width="960" height="432" loading="lazy" decoding="async" alt="원광쇼트산업 시흥 공장 전경 – 쇼트·샌딩 설비 라인 (시화공단·반월공단 쇼트)">
+                <span class="equip-tag">공장</span>
+                <span class="equip-more">스펙 보기 <i>+</i></span>
+              </span>
+              <span class="equip-body">
+                <strong>공장 전경</strong>
+                <span class="equip-desc">시흥 공장 전경입니다. 쇼트·샌딩 설비가 한 라인에 들어서 있습니다.</span>
+              </span>
             </button>
-            <figcaption><strong>중형 행거쇼트기 · 작업구</strong><span class="equip-desc">작업구 안쪽입니다. 메쉬 벨트 위로 부품이 들어갔다 나옵니다.</span></figcaption>
-          </figure>
-          <figure class="equip-card">
-            <button class="equip-photo" type="button" aria-label="공장 내부 사진 크게 보기">
-              <img src="images/equipment/equip-factory-inside.jpg" width="898" height="505" loading="lazy" decoding="async" alt="원광쇼트산업 시흥 공장 내부 – 천장 크레인과 설비 라인 (군자천로 219)">
-              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+          </article>
+
+          <article class="equip-card reveal" data-ecat="factory">
+            <button class="equip-btn" type="button" data-equip="factory-inside" aria-label="공장 내부 상세 스펙 보기">
+              <span class="equip-media">
+                <img src="images/equipment/equip-factory-inside.jpg" width="898" height="505" loading="lazy" decoding="async" alt="원광쇼트산업 시흥 공장 내부 – 천장 크레인과 설비 라인 (군자천로 219)">
+                <span class="equip-tag">공장</span>
+                <span class="equip-more">스펙 보기 <i>+</i></span>
+              </span>
+              <span class="equip-body">
+                <strong>공장 내부</strong>
+                <span class="equip-desc">천장 크레인으로 자재를 옮기고, 설비별로 나눠 작업합니다. 경기 시흥시 군자천로 219.</span>
+              </span>
             </button>
-            <figcaption><strong>공장 내부</strong><span class="equip-desc">천장 크레인으로 자재를 옮기고, 설비별로 나눠 작업합니다. 경기 시흥시 군자천로 219.</span></figcaption>
-          </figure>
-          <figure class="equip-card">
-            <button class="equip-photo" type="button" aria-label="행거쇼트기 부품 걸이 모습 사진 크게 보기">
-              <img src="images/equipment/equip-hanger-parts.jpg" width="720" height="881" loading="lazy" decoding="async" alt="원광쇼트산업 행거쇼트기 안에 부품을 걸어 둔 모습 – 기계부품 블록 행거쇼트">
-              <span class="equip-zoom" aria-hidden="true">크게 보기</span>
+          </article>
+
+          <article class="equip-card reveal" data-ecat="large">
+            <button class="equip-btn" type="button" data-equip="hanger-parts" aria-label="행거쇼트기 부품 걸이 상세 스펙 보기">
+              <span class="equip-media">
+                <img src="images/equipment/equip-hanger-parts.jpg" width="720" height="881" loading="lazy" decoding="async" alt="원광쇼트산업 행거쇼트기 안에 부품을 걸어 둔 모습 – 기계부품 블록 행거쇼트">
+                <span class="equip-tag">대형 행거</span>
+                <span class="equip-more">스펙 보기 <i>+</i></span>
+              </span>
+              <span class="equip-body">
+                <strong>행거쇼트기 · 부품 걸이</strong>
+                <span class="equip-desc">부품을 행거에 여러 개 걸어 챔버 안에서 한 번에 쏩니다.</span>
+              </span>
             </button>
-            <figcaption><strong>행거쇼트기 · 부품 걸이</strong><span class="equip-desc">부품을 행거에 여러 개 걸어 챔버 안에서 한 번에 쏩니다.</span></figcaption>
-          </figure>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 작업 안내 -->
+    <!-- ============ 강점 ============ -->
     <section class="section strengths" id="strengths" aria-labelledby="strengthsTitle">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="strengthsTitle">이렇게 일합니다</h2>
+        <header class="sec-head reveal">
+          <p class="kicker">WHY WONKWANG</p>
+          <h2 id="strengthsTitle">이렇게 <em>일합니다</em></h2>
         </header>
 
         <div class="str-grid">
-          <article class="str-card">
+          <article class="str-card reveal">
+            <span class="str-num" aria-hidden="true">01</span>
+            <span class="str-ico" aria-hidden="true">24H</span>
             <h3>24시간 연중무휴</h3>
             <p>밤·새벽, 주말·공휴일에도 전화 받습니다. 급한 물량이나 야간 입고도 괜찮습니다.</p>
           </article>
-          <article class="str-card">
+          <article class="str-card reveal">
+            <span class="str-num" aria-hidden="true">02</span>
+            <span class="str-ico" aria-hidden="true">1+</span>
             <h3>소량도 대량도</h3>
             <p>부품 1개부터 대량 양산, 대형 구조물까지 합니다. 소량이라고 마다하지 않습니다.</p>
           </article>
-          <article class="str-card">
+          <article class="str-card reveal">
+            <span class="str-num" aria-hidden="true">03</span>
+            <span class="str-ico" aria-hidden="true">0.3</span>
             <h3>0.3mm 서스라운드볼</h3>
             <p>모재 손상을 줄이고 고른 면을 냅니다. SUS·스테인리스 샌딩에 강합니다.</p>
           </article>
-          <article class="str-card">
+          <article class="str-card reveal">
+            <span class="str-num" aria-hidden="true">04</span>
+            <span class="str-ico" aria-hidden="true">10</span>
             <h3>부품에 맞는 설비</h3>
             <p>행거, 컨베이어, 에이프론 쇼트를 부품 크기와 모양에 맞게 씁니다.</p>
           </article>
-          <article class="str-card">
+          <article class="str-card reveal">
+            <span class="str-num" aria-hidden="true">05</span>
+            <span class="str-ico" aria-hidden="true">⚡</span>
             <h3>빠른 납기</h3>
             <p>급한 작업은 일정에 맞춰 먼저 챙깁니다. 납기 날짜를 미리 알려주시면 더 정확하게 안내드립니다.</p>
           </article>
-          <article class="str-card">
+          <article class="str-card reveal">
+            <span class="str-num" aria-hidden="true">06</span>
+            <span class="str-ico" aria-hidden="true">◎</span>
             <h3>시화공단 안</h3>
             <p>시흥시 군자천로에 있어 시흥·안산·반월·남동공단, 인천, 화성, 평택에서 오시기 편합니다.</p>
           </article>
@@ -839,16 +1093,17 @@
       </div>
     </section>
 
-    <!-- 오시는 길 -->
+    <!-- ============ 오시는 길 ============ -->
     <section class="section location" id="location" aria-labelledby="locTitle">
       <div class="container">
-        <header class="sec-head">
+        <header class="sec-head reveal">
+          <p class="kicker">LOCATION</p>
           <h2 id="locTitle">오시는 길</h2>
           <p class="sec-desc">경기 시흥시 군자천로 219 2나503-1 102동 · 시화공단</p>
         </header>
 
         <div class="loc-grid">
-          <div class="loc-info">
+          <div class="loc-info reveal">
             <dl class="loc-list">
               <div>
                 <dt>주소</dt>
@@ -875,12 +1130,12 @@
             </div>
           </div>
 
-          <div class="loc-map" role="img" aria-label="원광쇼트산업 위치 안내 – 경기도 시흥시 군자천로 219, 시화공단">
+          <div class="loc-map reveal" role="img" aria-label="원광쇼트산업 위치 안내 – 경기도 시흥시 군자천로 219, 시화공단">
             <div class="loc-map-art" aria-hidden="true">
               <span class="loc-map-road loc-map-road-a"></span>
               <span class="loc-map-road loc-map-road-b"></span>
               <span class="loc-map-road loc-map-road-c"></span>
-              <span class="loc-map-pin"><svg viewBox="0 0 32 44" width="36" height="50"><path d="M16 0C7.2 0 0 7.2 0 16c0 11 16 28 16 28s16-17 16-28C32 7.2 24.8 0 16 0z" fill="#ff7a1a"/><circle cx="16" cy="16" r="6.5" fill="#fff"/></svg></span>
+              <span class="loc-map-pin"><span class="pin-ping"></span><svg viewBox="0 0 32 44" width="36" height="50"><path d="M16 0C7.2 0 0 7.2 0 16c0 11 16 28 16 28s16-17 16-28C32 7.2 24.8 0 16 0z" fill="#ff7a1a"/><circle cx="16" cy="16" r="6.5" fill="#fff"/></svg></span>
               <span class="loc-map-label">원광쇼트산업</span>
             </div>
             <p class="loc-map-addr">경기 시흥시 군자천로 219 2나503-1 102동</p>
@@ -890,52 +1145,53 @@
       </div>
     </section>
 
-    <!-- 견적·작업 문의 -->
+    <!-- ============ 견적·작업 문의 ============ -->
     <section class="section contact" id="contact" aria-labelledby="contactTitle">
       <div class="container">
-        <header class="sec-head">
-          <h2 id="contactTitle">견적 · 작업 문의</h2>
-          <p class="sec-desc">부품 사진과 수량, 소재, 원하는 표면 상태를 문자로 보내주시면 확인하고 견적과 일정을 알려드립니다.</p>
-        </header>
-
-        <div class="contact-box">
+        <div class="contact-box reveal">
           <div class="contact-copy">
-            <h3>전화 주세요</h3>
-            <p>시흥·안산·시화공단 · 24시간 연중무휴 · 소량부터 대량까지</p>
+            <p class="kicker">GET A QUOTE</p>
+            <h2 id="contactTitle">견적 · 작업 문의</h2>
+            <p>부품 사진과 수량, 소재, 원하는 표면 상태를 문자로 보내주시면 확인하고 견적과 일정을 알려드립니다.</p>
+            <p class="contact-sub">시흥·안산·시화공단 · 24시간 연중무휴 · 소량부터 대량까지</p>
           </div>
           <div class="contact-actions">
             <a class="contact-phone phone-link" href="tel:010-2747-4369">010-2747-4369</a>
-            <a class="btn btn-outline" href="sms:010-2747-4369">문자로 문의</a>
-            <a class="btn btn-dark" href="https://blog.naver.com/wonkwangshort" target="_blank" rel="noopener">네이버 블로그</a>
+            <div class="contact-btns">
+              <a class="btn btn-accent" href="tel:010-2747-4369">☎ 지금 전화</a>
+              <a class="btn btn-outline" id="contactSms" href="sms:010-2747-4369">문자로 문의</a>
+              <a class="btn btn-dark" href="https://blog.naver.com/wonkwangshort" target="_blank" rel="noopener">네이버 블로그</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- ============ FAQ ============ -->
     <section class="section faq" id="faq" aria-labelledby="faqTitle">
       <div class="container">
-        <header class="sec-head">
+        <header class="sec-head reveal">
+          <p class="kicker">FAQ</p>
           <h2 id="faqTitle">자주 묻는 질문</h2>
         </header>
-        <div class="faq-list">
-          <details>
+        <div class="faq-list reveal">
+          <details class="faq-item">
             <summary>24시간 작업 문의가 가능한가요?</summary>
             <p>네. <strong>24시간 연중무휴</strong>로 돌아갑니다. 야간·새벽, 주말·공휴일에도 급한 작업은 전화 주세요.</p>
           </details>
-          <details>
+          <details class="faq-item">
             <summary>소량 1개도 작업되나요?</summary>
             <p>네. 소량도 합니다. 작은 부품 하나부터 대량 양산, 대형 구조물까지 다 합니다.</p>
           </details>
-          <details>
+          <details class="faq-item">
             <summary>어느 지역까지 작업이 가능한가요?</summary>
             <p><strong>시흥·안산·시화공단·시화MTV·반월공단</strong>을 중심으로 인천 남동공단, 화성, 평택, 부천 등 경기도 일대까지 받습니다.</p>
           </details>
-          <details>
+          <details class="faq-item">
             <summary>견적은 어떻게 받나요?</summary>
             <p>부품 사진과 수량, 소재, 원하는 표면 상태를 문자로 보내주시면 더 빠르게 견적을 드립니다.</p>
           </details>
-          <details>
+          <details class="faq-item">
             <summary>어떤 작업이 가능한가요?</summary>
             <p>녹·흑피·스케일·용접비드 제거, SUS·스테인리스·스텐·알루미늄 샌딩, 철판·형강·H빔·파이프·주물·금형·자동차부품·중장비부품 쇼트, 도금박리·피막 벗기기, 쇼트피막, 도장·분체도장·아노다이징·니켈·무전해 전처리를 합니다.</p>
           </details>
@@ -986,17 +1242,62 @@
     </div>
   </footer>
 
+  <!-- 플로팅 퀵 액션 바 -->
+  <nav class="quick-bar" aria-label="빠른 실행">
+    <a class="qb-btn qb-call" href="tel:010-2747-4369"><span class="qb-ico" aria-hidden="true">☎</span><span>전화</span></a>
+    <a class="qb-btn" href="#finder"><span class="qb-ico" aria-hidden="true">◎</span><span>공정찾기</span></a>
+    <a class="qb-btn" href="#location"><span class="qb-ico" aria-hidden="true">➤</span><span>오시는 길</span></a>
+  </nav>
+
   <!-- 사진 확대(라이트박스) 모달 -->
   <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
-    <button class="lb-close" id="lbClose" aria-label="닫기">×</button>
-    <button class="lb-nav lb-prev" id="lbPrev" aria-label="이전 사진">‹</button>
+    <button class="lb-close" id="lbClose" type="button" aria-label="닫기">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="이전 사진">‹</button>
     <figure class="lb-figure">
-      <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+      <div class="lb-stage">
+        <div class="lb-compare" id="lbCompare" hidden>
+          <img id="lbBefore" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+          <div class="lb-after-wrap"><img id="lbAfter" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""></div>
+          <span class="lb-label lb-label-b">BEFORE</span>
+          <span class="lb-label lb-label-a">AFTER</span>
+          <div class="lb-handle" aria-hidden="true"><span>↔</span></div>
+          <input class="lb-range" id="lbRange" type="range" min="0" max="100" value="50" aria-label="전·후 비교 슬라이더">
+        </div>
+        <img class="lb-single" id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+      </div>
       <figcaption id="lbCap"></figcaption>
+      <p class="lb-hint" id="lbHint">← → 키로 다른 사진 · 슬라이더를 드래그해 전·후 비교</p>
     </figure>
-    <button class="lb-nav lb-next" id="lbNext" aria-label="다음 사진">›</button>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="다음 사진">›</button>
   </div>
 
-  <script src="script.js?v=20261220-2"></script>
+  <!-- 보유장비 상세 스펙 모달 -->
+  <div class="equip-modal" id="equipModal" hidden role="dialog" aria-modal="true" aria-labelledby="emTitle">
+    <div class="em-panel" role="document">
+      <button class="em-close" id="emClose" type="button" aria-label="닫기">×</button>
+      <div class="em-media">
+        <img id="emImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+      </div>
+      <div class="em-info">
+        <span class="em-tag" id="emTag">-</span>
+        <h3 id="emTitle">-</h3>
+        <p class="em-desc" id="emDesc"></p>
+        <dl class="em-specs" id="emSpecs"></dl>
+        <div class="em-best">
+          <h4>이런 부품에 좋아요</h4>
+          <ul id="emBest"></ul>
+        </div>
+        <div class="em-actions">
+          <a class="btn btn-accent" href="tel:010-2747-4369">☎ 이 설비로 견적 문의</a>
+          <a class="btn btn-outline" id="emSms" href="sms:010-2747-4369">문자로 문의</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=20261221-1"></script>
 </body>
 </html>
