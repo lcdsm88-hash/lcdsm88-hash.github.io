@@ -37,7 +37,7 @@
   <meta name="twitter:image" content="https://lcdsm88-hash.github.io/images/og-image.jpg">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d16'/%3E%3Cpath d='M32 10l16 9v18L32 54 16 37V19z' fill='%23ff7a1a'/%3E%3Cpath d='M32 17l10 6v12l-10 10-10-10V23z' fill='%23fff'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=20261221-1">
+  <link rel="stylesheet" href="style.css?v=20261221-2">
 
   <!-- 구조화 데이터: LocalBusiness (지역 업체 정보) -->
   <script type="application/ld+json">
@@ -184,6 +184,7 @@
         <ul>
           <li><a href="#finder">공정찾기</a></li>
           <li><a href="#gallery">전·후 사진</a></li>
+          <li><a href="#game">미니게임</a></li>
           <li><a href="#equipment">보유장비</a></li>
           <li><a href="#strengths">강점</a></li>
           <li><a href="#location">오시는 길</a></li>
@@ -225,6 +226,7 @@
           </a>
           <a class="btn btn-ghost" href="#finder">10초 공정찾기 <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="#gallery">전·후 사진 보기</a>
+          <a class="btn btn-ghost btn-game" href="#game"><span aria-hidden="true">🎮</span> 녹 박리 미니게임</a>
         </div>
 
         <ul class="hero-stats" aria-label="원광쇼트산업 핵심 수치">
@@ -882,6 +884,112 @@
       </div>
     </section>
 
+    <!-- ============ 쇼트·샌딩 미니게임: 원광쇼트 녹 박리 챌린지 ============ -->
+    <section class="section game" id="game" aria-labelledby="gameTitle">
+      <div class="container">
+        <header class="sec-head reveal">
+          <p class="kicker">MINI GAME · SHOT BLAST</p>
+          <h2 id="gameTitle">원광쇼트 <em>녹 박리 챌린지</em></h2>
+          <p class="sec-desc">쇼트 노즐을 잡고 녹·흑피·도금을 문질러 벗겨보세요. 제한 시간 안에 <strong>95% 이상</strong> 벗기면 즉시 클리어! 실제 쇼트 작업처럼 스파크가 튀고, 아래의 반짝이는 은빛 금속이 드러납니다.</p>
+        </header>
+
+        <div class="game-shell reveal" id="gameShell">
+          <div class="game-topbar">
+            <div class="game-stages" role="group" aria-label="스테이지 선택">
+              <button class="g-stage is-active" type="button" data-stage="0" aria-pressed="true"><span>01</span> 녹슨 철판·H빔</button>
+              <button class="g-stage" type="button" data-stage="1" aria-pressed="false"><span>02</span> 녹·흑피 주물</button>
+              <button class="g-stage" type="button" data-stage="2" aria-pressed="false"><span>03</span> 도금·페인트 부품</button>
+            </div>
+            <div class="game-tools">
+              <button class="g-tool" type="button" id="gSound" aria-pressed="true" title="효과음 켜기/끄기"><span id="gSoundIco" aria-hidden="true">🔊</span> <span id="gSoundTxt">효과음 켜짐</span></button>
+            </div>
+          </div>
+
+          <div class="game-hud" aria-live="off">
+            <div class="hud-item hud-peel">
+              <div class="hud-label">박리율</div>
+              <div class="hud-val"><span id="gPeel">0</span><small>%</small></div>
+              <div class="gauge" aria-hidden="true"><span id="gGauge"></span><i class="gauge-mark"></i></div>
+            </div>
+            <div class="hud-item hud-time" id="gTimeBox">
+              <div class="hud-label">남은 시간</div>
+              <div class="hud-val"><span id="gTime">00.0</span><small>초</small></div>
+            </div>
+            <div class="hud-item">
+              <div class="hud-label">점수</div>
+              <div class="hud-val" id="gScore">0</div>
+            </div>
+            <div class="hud-item hud-combo" id="gComboBox">
+              <div class="hud-label">콤보</div>
+              <div class="hud-val">x<span id="gCombo">1</span></div>
+            </div>
+            <div class="hud-turbo" id="gTurbo" hidden>⚡ TURBO <span id="gTurboTime">0.0</span>s</div>
+          </div>
+
+          <div class="game-stage">
+            <canvas id="gameCanvas" class="game-canvas" width="960" height="600" tabindex="0" role="application" aria-label="원광쇼트 녹 박리 챌린지 게임 화면. 마우스나 손가락으로 누른 채 문지르면 쇼트가 녹을 벗겨냅니다.">
+              이 브라우저에서는 캔버스 게임을 표시할 수 없습니다. 실제 작업은 전화 010-2747-4369로 문의해 주세요.
+            </canvas>
+
+            <!-- 시작 전 안내 오버레이 -->
+            <div class="game-overlay" id="gIntro">
+              <div class="go-card">
+                <span class="go-tag" id="gIntroTag">STAGE 01</span>
+                <h3 id="gIntroTitle">녹슨 철판 · H빔</h3>
+                <p class="go-desc" id="gIntroDesc">오래 방치된 H빔 겉면의 붉은 녹과 용접비드를 벗겨내세요.</p>
+                <ul class="go-how">
+                  <li><b>PC</b> 마우스로 누른 채 문지르기</li>
+                  <li><b>모바일</b> 손가락으로 누른 채 드래그</li>
+                  <li><b>팁</b> 점선 표시된 용접비드·찌든 녹은 더 단단해요. ⚡ 터보를 쏘면 반경이 넓어져요!</li>
+                </ul>
+                <div class="go-actions">
+                  <button class="btn btn-accent go-start" type="button" id="gStart"><span aria-hidden="true">⚡</span> 쇼트 쏘기 시작</button>
+                  <span class="go-best" id="gIntroBest">최고 기록 없음</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 결과 오버레이 -->
+            <div class="game-overlay game-overlay--result" id="gResult" hidden>
+              <div class="go-card go-card--result" role="dialog" aria-modal="false" aria-labelledby="grTitle">
+                <span class="go-tag" id="grTag">STAGE CLEAR</span>
+                <div class="gr-top">
+                  <div class="gr-rank-box">
+                    <span class="gr-rank" id="grRank">S</span>
+                    <span class="gr-rank-label">RANK</span>
+                  </div>
+                  <div class="gr-info">
+                    <h3 id="grTitle">클리어!</h3>
+                    <div class="gr-stats">
+                      <div><span>박리율</span><strong id="grPeel">95%</strong></div>
+                      <div><span>소요 시간</span><strong id="grTime">0.0초</strong></div>
+                      <div><span>점수</span><strong id="grScore">0</strong></div>
+                      <div><span>최고 기록</span><strong id="grBest">0</strong></div>
+                    </div>
+                  </div>
+                </div>
+                <p class="gr-msg" id="grMsg">신기록 달성!</p>
+                <div class="gr-actions">
+                  <button class="btn btn-accent" type="button" id="grNext">다음 스테이지 →</button>
+                  <button class="btn btn-outline" type="button" id="grRetry">다시 하기</button>
+                  <button class="btn btn-dark" type="button" id="grStage">스테이지 선택</button>
+                </div>
+                <div class="gr-cta">
+                  <p>실제 부품도 24시간 당일출고로 이렇게 깔끔하게!</p>
+                  <div class="gr-cta-btns">
+                    <a class="btn btn-accent" href="tel:010-2747-4369">☎ 010-2747-4369 전화 상담</a>
+                    <a class="btn btn-outline" id="grSms" href="sms:010-2747-4369">문자로 문의</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="game-foot">실제 작업은 부품 하나부터 대량까지 <strong>24시간 연중무휴 · 당일출고</strong>로 진행합니다. 직접 해보니 어떠셨나요?</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ 보유장비 쇼케이스 ============ -->
     <section class="section equipment" id="equipment" aria-labelledby="equipTitle">
       <div class="container">
@@ -1298,6 +1406,6 @@
   <!-- 토스트 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=20261221-1"></script>
+  <script src="script.js?v=20261221-2"></script>
 </body>
 </html>
